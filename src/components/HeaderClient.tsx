@@ -54,7 +54,7 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <CurrencySelect className="max-xl:hidden text-white" />
+          <div className="hidden text-white xl:block"><CurrencySelect /></div>
           <Link href="/experiences#search" aria-label="Search experiences" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"><Search className="h-5 w-5" /></Link>
           <Link href="/my-bookings" className="hidden rounded-lg px-2.5 py-2 text-sm font-medium text-white/90 hover:text-gold-light xl:block">My Bookings</Link>
           <Link href="/experiences" className="btn btn-gold !min-h-11 !px-4 !py-2 !text-sm max-sm:hidden"><CalendarCheck className="h-4 w-4" aria-hidden />Book Now</Link>
