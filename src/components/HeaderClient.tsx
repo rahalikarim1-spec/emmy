@@ -64,7 +64,7 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
 
       {open && (
         <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu" id="mobile-menu">
-          <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+          <div aria-hidden="true" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col overflow-y-auto bg-white text-ink shadow-2xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
             <div className="flex items-center justify-between border-b border-hairline bg-primary-dark px-4 py-3">
               <Logo tone="light" compact />

@@ -1,0 +1,34 @@
+# SEO architecture
+
+## Routes (all implemented)
+```
+/                         homepage (11 sections)
+/destinations             hub          /categories   hub          /travel-guide  hub
+/[destination]            bangkok pattaya phuket krabi hua-hin
+/[destination]/[segment]  landing pages from src/data/categories.ts `landingPlan`; 404 if no active products
+  bangkok: dinner-cruises attractions tours food-and-dining spa-and-wellness
+  pattaya: attractions island-tours activities | phuket: island-tours activities private-tours
+  krabi: island-tours (activities has no product → not published) | hua-hin: activities
+/categories/[slug]        only categories with active products (7 of 10 today)
+/experiences              searchable catalogue (query params, noindex when filtered)
+/experiences/[slug]       ONE canonical URL per product
+/travel-guide/[slug]      6 articles
+/about /contact /faq /favorites /my-bookings /booking  /privacy-policy /terms-and-conditions /refund-policy /affiliate-disclosure
+/api/health /api/inquiries  /sitemap.xml /robots.txt  /admin/* (gated)
+```
+`tours` and `activities` segments both map to category `tours-activities`.
+
+## Keyword mapping
+`src/config/keywords.ts`: per page: primary keyword, supporting cluster, intent, title, description, H1, canonical. Product/article SEO lives on the records. Preliminary: validate with competitor + keyword-difficulty research. Don't add pages per minor keyword variant.
+
+## Metadata rules (`src/lib/seo.ts`)
+Unique title + description per page; brand suffix appended only if the title stays ≤60 chars; canonical = absolute path without query; OG/Twitter set; noindex unless `ALLOW_INDEXING` and not forced (utility/filtered/demo).
+
+## Structured data
+Organization + WebSite (all pages), BreadcrumbList, ItemList (listings), TouristDestination, Product (no Offer while `isDemo`), Article, FAQPage. Never AggregateRating/Review.
+
+## Internal linking (validated by `scripts/seo-audit.mjs`)
+Home → destinations, categories, featured products, articles. Destinations → local landing pages, products, guides, nearby destinations. Landings → sibling landings (only those with products), parent, category hub, guides. Categories → matching landings, related categories, guides. Products → parent destination/category (breadcrumb), ≥2 related products (similar → complementary → nearby destinations → featured), guides. Articles → destinations, landings, categories, products. Descriptive anchors; standard `<a>` via `next/link`.
+
+## Indexing
+Staging default: all noindex + `Disallow: /`. Launch: set `ALLOW_INDEXING=true` at build+runtime. Demo products stay noindex and out of the sitemap until real (non-demo) data replaces them; this means **no product page will be indexable until `isDemo` is false**.

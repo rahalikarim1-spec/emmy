@@ -50,12 +50,12 @@ export default async function ExperiencesPage({ searchParams }: { searchParams: 
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm text-muted">{products.length} experience{products.length === 1 ? "" : "s"}</p>
             {chips.map((c) => <span key={c} className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-white">{c}</span>)}
-            {hasFilters && <Link href="/experiences" className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-primary hover:underline"><RotateCcw className="h-4 w-4" aria-hidden />Reset filters</Link>}
+            {hasFilters && <Link href="/experiences" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"><RotateCcw className="h-4 w-4" aria-hidden />Reset filters</Link>}
           </div>
           <nav aria-label="Sort" className="flex items-center gap-1 text-sm">
             <span className="text-muted">Sort:</span>
             {([["relevance", "Relevance"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]] as const).map(([k, l]) => (
-              <Link key={k} href={`/experiences${qs({ sort: k })}`} rel="nofollow" aria-current={f.sort === k ? "true" : undefined} className={`min-h-9 rounded-full px-3 py-1.5 ${f.sort === k ? "bg-primary text-white" : "bg-white text-ink hover:bg-hairline"}`}>{l}</Link>
+              <Link key={k} href={`/experiences${qs({ sort: k })}`} rel="nofollow" aria-current={f.sort === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full px-3 py-1.5 ${f.sort === k ? "bg-primary text-white" : "bg-white text-ink hover:bg-hairline"}`}>{l}</Link>
             ))}
           </nav>
         </div>

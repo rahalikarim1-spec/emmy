@@ -40,7 +40,8 @@ export default async function LandingPage({ params }: { params: Promise<{ destin
   if (!r) notFound();
   const { d, cat, products, seo } = r;
   const [destinations, categories, articles] = await Promise.all([catalog.listDestinations(), catalog.listCategories(), catalog.listArticles()]);
-  const siblings = (landingPlan[d.slug] ?? []).filter((s) => s !== category);
+  const destProducts = await catalog.listProducts({ destination: d.id });
+  const siblings = (landingPlan[d.slug] ?? []).filter((s) => s !== category && destProducts.some((p) => p.categoryIds.includes(segmentToCategory[s])));
   const sibCats = siblings.map((s) => ({ s, c: categories.find((c) => c.id === segmentToCategory[s]) })).filter((x) => x.c);
   const guides = articles.filter((a) => a.destinationIds.includes(d.id) && a.categoryIds.includes(cat.id)).slice(0, 3);
 

@@ -9,6 +9,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # NEXT_PUBLIC_* values are inlined at build time. Pass them as build args.
+# ALLOW_INDEXING is read while pages are prerendered: it is a BUILD-time switch, not a runtime one.
+ARG ALLOW_INDEXING=false
+ENV ALLOW_INDEXING=$ALLOW_INDEXING
 ARG NEXT_PUBLIC_SITE_URL=https://sawasdeethaitrip.com
 ARG NEXT_PUBLIC_WHATSAPP_NUMBER=
 ARG NEXT_PUBLIC_LINE_URL=
@@ -19,6 +22,8 @@ RUN npm run build
 
 FROM node:22-alpine AS run
 WORKDIR /app
+ARG ALLOW_INDEXING=false
+ENV ALLOW_INDEXING=$ALLOW_INDEXING
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
 RUN addgroup -S app && adduser -S app -G app
 COPY --from=build --chown=app:app /app/.next/standalone ./

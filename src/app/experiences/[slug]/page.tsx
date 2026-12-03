@@ -43,7 +43,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   ];
   const similar = all.filter((x) => x.id !== p.id && x.destinationId === p.destinationId && x.categoryIds.some((c) => p.categoryIds.includes(c))).slice(0, 4);
   const complementary = all.filter((x) => x.id !== p.id && x.destinationId === p.destinationId && !similar.includes(x));
-  const related = [...similar, ...complementary].slice(0, 4);
+  const nearbyIds = dest.nearby;
+  const nearbyProducts = all.filter((x) => x.id !== p.id && nearbyIds.includes(x.destinationId) && x.categoryIds.some((c) => p.categoryIds.includes(c)));
+  const related = [...new Map([...similar, ...complementary, ...nearbyProducts, ...all.filter((x) => x.featured && x.id !== p.id)].map((x) => [x.id, x])).values()].slice(0, 4);
   const guides = articles.filter((a) => a.productIds.includes(p.id) || a.destinationIds.includes(p.destinationId)).slice(0, 3);
 
   const ld: Record<string, unknown> = {
@@ -69,9 +71,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <FavoriteButton productId={p.id} name={p.name} />
             </div>
             <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-              <Link href={`/${dest.slug}`} className="inline-flex items-center gap-1.5 hover:text-primary"><MapPin className="h-4 w-4 text-gold" aria-hidden />{dest.name}</Link>
+              <Link href={`/${dest.slug}`} className="inline-flex min-h-11 items-center gap-1.5 hover:text-primary"><MapPin className="h-4 w-4 text-gold" aria-hidden />{dest.name}</Link>
               <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-gold" aria-hidden />{formatDuration(p.durationMinutes)}</span>
-              {primaryCat && <Link href={`/categories/${primaryCat.slug}`} className="hover:text-primary">{primaryCat.name}</Link>}
+              {primaryCat && <Link href={`/categories/${primaryCat.slug}`} className="inline-flex min-h-11 items-center hover:text-primary">{primaryCat.name}</Link>}
               {p.isDemo && <span className="rounded-full bg-hairline px-2.5 py-0.5 text-xs">Demo data</span>}
             </p>
           </header>

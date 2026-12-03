@@ -1,0 +1,60 @@
+# QA report (Phase 1)
+
+Date: 2026-12-03. Build: Next.js 16.5 production build (`next build` + `next start`), Chromium via Playwright. Everything below was actually run; items marked **NOT TESTED** were not.
+
+## How to reproduce
+```bash
+npm run build
+ADMIN_PREVIEW=true ADMIN_DEMO_IN_PRODUCTION=true npx next start -p 3100 &                      # owner admin
+ADMIN_PREVIEW=true ADMIN_DEMO_IN_PRODUCTION=true ADMIN_PREVIEW_ROLE=sales npx next start -p 3101 &   # sales admin
+npx next start -p 3102 &                                                                        # plain (admin off)
+export NODE_PATH=$(npm root -g)
+node e2e/journeys.cjs; node e2e/viewports.cjs; node e2e/admin.cjs; BASE=http://localhost:3102 node scripts/seo-audit.mjs
+```
+
+## 1. User journeys: 12/12 pass (3 consecutive runs)
+| # | Journey | Result |
+|---|---|---|
+| 1 | Home → Bangkok → Dinner Cruises → product (URL, H1, breadcrumb trail) | Pass |
+| 2 | Home → Phuket → Island Tours → Phi Phi product | Pass |
+| 3 | Search → filters → sort (asc/desc) → product; filters persist in URL + reload; filtered URL is noindex | Pass |
+| 4 | Product → date required (no navigation without it) → availability note → demo checkout → listed in My Bookings | Pass |
+| 5 | Product → inquiry; invalid email rejected; valid email recorded | Pass |
+| 6 | Affiliate product: button disabled "Partner link not configured", disclosure text + link | Pass for the unconfigured state. **NOT TESTED:** the configured-URL redirect (no real partner URL exists; code path `rel="sponsored noopener"` reviewed only) |
+| 7 | Favorite add → /favorites → persists after reload → remove → empty state | Pass |
+| 8 | Mobile drawer: open, expand Destinations/Categories, close via X, Escape, and on navigation | Pass |
+| 9 | Contact panel: not auto-open; opens; closes via Escape and outside click | Pass |
+| 10 | Unconfigured WhatsApp/LINE/Email show "Demo: … not configured", render no links, `aria-disabled`; form link carries product and prefills message | Pass |
+| 10b | **Configured** channels (fake test values on a dev server, not committed): `wa.me` link with URL-encoded product message, LINE link, `mailto:` with subject/body, all `rel="noopener noreferrer"` | Pass (manual script, not in the suite) |
+| 11 | 7 invalid routes (`/nope`, `/bangkok/spa`, `/hua-hin/dinner-cruises`, unknown product/article, unpublished category) → HTTP 404 + custom page + noindex | Pass |
+| 12 | Empty results state, Reset filters → all 13 products, free-text miss | Pass |
+
+## 2. Responsive matrix: 7 widths (360, 390, 430, 768, 1024, 1440, 1920) × 7 pages = 49 loads
+- Horizontal overflow: **none** (after fix below). Console errors: none. Sticky header at top after scroll: all.
+- Fixed-element overlap (contact FAB vs bottom nav vs booking bar/CTA): none. Bottom nav and booking bar never coexist.
+- Destination carousel (≤430px): scrolls horizontally and the next card is partially visible.
+- H1 size: 34px (360/390), 34.7 (430), 46.8 (768), 56 (1024), 64 (1440/1920).
+- Touch targets <44px on touch widths (<1024): **only** the three search-panel `<select>` elements at ≥768px (32px high inside a taller label that is itself the tap target). Not changed.
+- **NOT TESTED:** real devices, iOS safe-area rendering (code uses `env(safe-area-inset-bottom)`), Firefox/WebKit, screen readers, Lighthouse/CWV.
+
+## 3. Defects found and fixed in this pass
+1. 115px horizontal overflow at 1024px on every page (footer grid with a non-wrapping link). Fixed with `minmax(0,…)` columns.
+2. Footer links, breadcrumbs, sort chips, product meta links, search selects were <44px on touch widths. Fixed.
+3. Mobile menu had two buttons both named "Close menu" and a backdrop button hidden under the drawer. Backdrop now `aria-hidden`.
+4. `/krabi/activities` was linked from landing pages but 404 (no products). Sibling links now require products.
+5. Hua Hin product page had one related item. Related now falls back to nearby destinations, then featured.
+6. 18 titles exceeded 65 chars (brand suffix). Suffix now only added when title stays ≤60.
+7. **`ALLOW_INDEXING` was ignored at container runtime** for static pages and `robots.txt`. It is now documented and wired as build arg + runtime env (both needed).
+8. Currency selector leaked into the mobile header (earlier pass).
+
+## 4. Admin prototype: 10/10 checks pass
+All 11 modules render; create product (SKU `HKT-ISL-002`, next one `-003`, multi-category, margin 20% → 25% after edit); validation (duplicate slug, non-https affiliate URL, no category, price 0, unsafe image reference); quick status change; preview shows public shape only; edits do not appear on the public site/sitemap; **real server-action ID posted to an admin-disabled server did not write** (HTTP 500 from `notFound()`; nothing stored); sales role sees no cost/margin and cannot edit name; **no `supplierCost`/`supplierId` in 20 live public responses (HTML + RSC), 19 client files, 289 prerendered public files**.
+Caveat: the admin is a prototype with simulated roles; it must stay disabled in production until real auth exists.
+
+## 5. SEO audit (crawl of 58 pages): all checks pass
+Unique titles/descriptions; canonical = site URL + path; one H1 everywhere; breadcrumbs on all non-home pages; 13 products each with a unique canonical and no alternate URLs (404); every product links ≥2 related experiences; no orphan commercial pages (38 checked, each ≥2 in-content inbound links); 6 guides ≥2 inbound; no generic anchors; 163 JSON-LD blocks parse; no AggregateRating/Review/demo Offer; sitemap excludes demo products and utility URLs; staging robots disallow all; with `ALLOW_INDEXING=true` content pages index while utility/filtered/demo/404 stay noindex.
+Remaining info items: `/terms-and-conditions` and `/affiliate-disclosure` descriptions <70 chars.
+
+## 6. Other
+- `tsc --noEmit` clean; production build succeeds (67+ static pages).
+- Standalone output verified in the Dockerfile's layout (health 200, static asset 200). **NOT TESTED:** `docker build`/`compose up` (no Docker daemon in this environment).

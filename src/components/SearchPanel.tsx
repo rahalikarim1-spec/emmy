@@ -31,17 +31,17 @@ export function SearchPanel({ destinations, categories, types, initial = {}, act
       <div className="flex flex-col gap-2 md:flex-1 md:flex-row md:gap-0 md:divide-x md:divide-hairline">
         <label className={field}><MapPin className="h-5 w-5 shrink-0 text-gold" aria-hidden />
           <span className="min-w-0 flex-1"><span className="block text-[11px] font-medium uppercase tracking-wide text-muted">{t.destination}</span>
-            <select value={v.destination} onChange={(e) => setV({ ...v, destination: e.target.value })} className="min-h-8 w-full cursor-pointer bg-transparent text-sm font-semibold focus:outline-none">
+            <select value={v.destination} onChange={(e) => setV({ ...v, destination: e.target.value })} className="min-h-11 w-full cursor-pointer md:min-h-8 bg-transparent text-sm font-semibold focus:outline-none">
               <option value="">{t.allDestinations}</option>{destinations.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </select></span></label>
         <label className={field}><Layers className="h-5 w-5 shrink-0 text-gold" aria-hidden />
           <span className="min-w-0 flex-1"><span className="block text-[11px] font-medium uppercase tracking-wide text-muted">{t.category}</span>
-            <select value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })} className="min-h-8 w-full cursor-pointer bg-transparent text-sm font-semibold focus:outline-none">
+            <select value={v.category} onChange={(e) => setV({ ...v, category: e.target.value })} className="min-h-11 w-full cursor-pointer md:min-h-8 bg-transparent text-sm font-semibold focus:outline-none">
               <option value="">{t.allCategories}</option>{categories.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </select></span></label>
         <label className={field}><Sparkles className="h-5 w-5 shrink-0 text-gold" aria-hidden />
           <span className="min-w-0 flex-1"><span className="block text-[11px] font-medium uppercase tracking-wide text-muted">{t.type}</span>
-            <select value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })} className="min-h-8 w-full cursor-pointer bg-transparent text-sm font-semibold focus:outline-none">
+            <select value={v.type} onChange={(e) => setV({ ...v, type: e.target.value })} className="min-h-11 w-full cursor-pointer md:min-h-8 bg-transparent text-sm font-semibold focus:outline-none">
               <option value="">{t.allTypes}</option>{types.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
             </select></span></label>
       </div>

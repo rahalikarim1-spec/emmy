@@ -14,8 +14,10 @@ interface MetaInput {
 export function buildMetadata({ title, description, path, image, noindex, type = "website" }: MetaInput): Metadata {
   const index = site.allowIndexing && !noindex;
   const img = absoluteUrl(image ?? "/images/scenes/hero-wat-arun.svg");
+  const suffix = ` | ${site.name}`;
+  const full = title.includes(site.name) || title.length + suffix.length > 60 ? title : title + suffix;
   return {
-    title,
+    title: { absolute: full },
     description,
     alternates: { canonical: absoluteUrl(path) },
     robots: index ? { index: true, follow: true } : { index: false, follow: false },

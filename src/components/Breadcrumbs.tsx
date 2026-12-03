@@ -16,7 +16,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; p
               {last ? (
                 <span aria-current="page" className={tone === "light" ? "text-white" : "text-ink"}>{it.name}</span>
               ) : (
-                <Link href={it.path} className="py-1 hover:underline">{it.name}</Link>
+                <Link href={it.path} className="inline-flex min-h-11 min-w-11 items-center hover:underline lg:min-h-8">{it.name}</Link>
               )}
               {!last && <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />}
             </li>

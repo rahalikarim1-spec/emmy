@@ -10,6 +10,7 @@ export function SceneImage({ src, alt, sizes, priority, className = "" }: { src:
       sizes={sizes ?? "(max-width: 768px) 100vw, 33vw"}
       priority={priority}
       unoptimized={src.endsWith(".svg")}
+      data-placeholder={src.endsWith(".svg") ? "true" : undefined}
       className={`object-cover ${className}`}
     />
   );
