@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource-variable/playfair-display/wght.css";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+
+@theme {
+  --color-primary: #6a1b9a;
+  --color-primary-dark: #3b0d5c;
+  --color-primary-light: #9c4dcc;
+  --color-gold: #ebc166;
+  --color-gold-light: #ffe39a;
+  --color-canvas: #faf8ff;
+  --color-surface: #ffffff;
+  --color-ink: #24152e;
+  --color-muted: #716778;
+  --color-hairline: #e8dff0;
+  --color-success: #16834b;
+  --color-whatsapp: #25d366;
+  --color-line: #06c755;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --shadow-card: 0 6px 24px -10px rgb(59 13 92 / 0.25);
+}
+
+:root {
+  --h1: clamp(2.125rem, 1.2rem + 3.6vw, 4rem);
+  --h2: clamp(1.625rem, 1.1rem + 1.8vw, 2.5rem);
+  --h3: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --bottom-bar: 0px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.15; }
+h1 { font-size: var(--h1); font-weight: 700; }
+h2 { font-size: var(--h2); font-weight: 700; }
+h3 { font-size: var(--h3); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+:focus-visible { outline: 3px solid var(--color-primary-light); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.65rem 1.4rem; border-radius: 999px;
+    font-weight: 600; font-size: 0.9375rem; line-height: 1.2; text-align: center;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+    cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-gold { background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold)); color: var(--color-primary-dark); box-shadow: 0 4px 14px -4px rgb(235 193 102 / 0.7); }
+  .btn-gold:hover { box-shadow: 0 6px 18px -4px rgb(235 193 102 / 0.95); }
+  .btn-outline { border: 2px solid var(--color-primary); color: var(--color-primary); background: #fff; }
+  .btn-outline:hover { background: var(--color-primary); color: #fff; }
+  .btn-outline-light { border: 2px solid #fff; color: #fff; background: rgb(255 255 255 / 0.06); }
+  .btn-outline-light:hover { background: #fff; color: var(--color-primary-dark); }
+  .btn-purple { background: var(--color-primary); color: #fff; }
+  .btn-purple:hover { background: var(--color-primary-dark); }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+  .container-x { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container-x { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 2rem; } }
+  .section { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .section-title { text-align: center; color: var(--color-primary); }
+  .section-title::before, .section-title::after { content: ""; }
+  .eyebrow { color: var(--color-primary); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; }
+  .card { background: var(--color-surface); border: 1px solid var(--color-hairline); border-radius: 1.25rem; box-shadow: var(--shadow-card); }
+  .input { width: 100%; min-height: 2.75rem; border: 1px solid var(--color-hairline); border-radius: 0.75rem; padding: 0.55rem 0.9rem; background: #fff; color: var(--color-ink); }
+  .input:focus { border-color: var(--color-primary-light); outline: 3px solid rgb(156 77 204 / 0.25); }
+  .prose-article p { margin-bottom: 1rem; }
+  .prose-article a, .link { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}

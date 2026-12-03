@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8f5"/><stop offset="1" stop-color="#eaf9ee"/></linearGradient></defs><rect width="1200" height="800" fill="url(#sky)"/><circle cx="1000" cy="160" r="50" fill="#FFF3C4" opacity="0.9"/><circle cx="1000" cy="160" r="110.00000000000001" fill="#FFF3C4" opacity="0.12"/>
+      <path d="M0 520 Q200 380 420 500 T900 470 T1200 520 V800 H0Z" fill="#2c8a57"/>
+      <path d="M0 620 Q300 520 600 620 T1200 600 V800 H0Z" fill="#1d6b43"/>
+      <g fill="#8d8a93"><ellipse cx="620" cy="560" rx="190" ry="115"/><rect x="470" y="600" width="60" height="150" rx="22"/><rect x="560" y="610" width="60" height="140" rx="22"/><rect x="680" y="610" width="60" height="140" rx="22"/><rect x="750" y="600" width="60" height="150" rx="22"/><circle cx="470" cy="500" r="82"/><path d="M420 540 Q380 640 410 700 Q430 710 440 690 Q430 620 470 580Z"/><ellipse cx="520" cy="470" rx="46" ry="70" fill="#7b7882"/></g>
+      <circle cx="450" cy="490" r="7" fill="#24152E"/></svg>

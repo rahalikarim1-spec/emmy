@@ -1,0 +1,167 @@
+import Link from "next/link";
+import { ArrowRight, Compass, HeartHandshake, MapPinned, ShieldCheck, Sparkles, UserRound } from "lucide-react";
+import { catalog } from "@/lib/repositories";
+import { experienceTypes } from "@/data/categories";
+import { homeSeo } from "@/config/keywords";
+import { buildMetadata, itemListLd } from "@/lib/seo";
+import { site } from "@/lib/site";
+import { en } from "@/i18n/en";
+import { JsonLd } from "@/components/JsonLd";
+import { SceneImage } from "@/components/SceneImage";
+import { SearchPanel } from "@/components/SearchPanel";
+import { DestinationCard } from "@/components/DestinationCard";
+import { CategoryCard } from "@/components/CategoryCard";
+import { ProductCard } from "@/components/ProductCard";
+import { ArticleCard } from "@/components/ArticleCard";
+import { SectionHeading } from "@/components/SectionHeading";
+
+export const metadata = buildMetadata({ title: homeSeo.title, description: homeSeo.description, path: "/" });
+
+const FEATURED = ["bangkok-dinner-cruise", "mahanakhon-skywalk-tickets", "phi-phi-island-tour", "krabi-4-islands-tour", "phuket-elephant-sanctuary", "pattaya-coral-island-tour", "safari-world-bangkok", "chao-phraya-princess-cruise", "bangkok-cooking-class", "sanctuary-of-truth-tickets"];
+
+export default async function HomePage() {
+  const [destinations, categories, allProducts, articles] = await Promise.all([catalog.listDestinations(), catalog.listCategories(), catalog.listProducts(), catalog.listArticles()]);
+  const featured = FEATURED.map((s) => allProducts.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => !!p);
+  const destById = Object.fromEntries(destinations.map((d) => [d.id, d]));
+  const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
+  const t = en.hero;
+
+  const editorial = [
+    { title: "Bangkok city experiences", href: "/bangkok", img: "/images/scenes/guide-city.svg", text: "Temples, river cruises and skyline views." },
+    { title: "Tropical island adventures", href: "/categories/island-tours", img: "/images/scenes/guide-island.svg", text: "Boat days across the Andaman Sea and Gulf of Thailand." },
+    { title: "Thai culture", href: "/pattaya/attractions", img: "/images/scenes/guide-culture.svg", text: "Wooden temples, performances and local heritage." },
+    { title: "Food and dining", href: "/categories/food-and-dining", img: "/images/scenes/guide-food.svg", text: "Cooking classes and dining worth planning a day around." },
+    { title: "Wellness and relaxation", href: "/categories/spa-and-wellness", img: "/images/scenes/guide-spa.svg", text: "Traditional massage and spa time." },
+  ];
+  const values = [
+    { Icon: MapPinned, title: "Local Knowledge", text: "Destination guides written around how trips actually work on the ground." },
+    { Icon: Sparkles, title: "Carefully Selected Experiences", text: "We feature a focused set of activities instead of an endless list." },
+    { Icon: ShieldCheck, title: "Transparent Information", text: "Clear inclusions, exclusions, meeting points and policies on every page." },
+    { Icon: Compass, title: "Convenient Trip Planning", text: "Compare by destination, category and experience type in one place." },
+    { Icon: HeartHandshake, title: "Personal Customer Assistance", text: "Ask our local team about availability and options before you book." },
+  ];
+
+  return (
+    <>
+      <JsonLd data={itemListLd(featured.map((p) => ({ name: p.name, path: `/experiences/${p.slug}` })))} />
+
+      {/* 02 Hero */}
+      <section className="relative isolate overflow-hidden bg-primary-dark text-white" aria-labelledby="hero-title">
+        <SceneImage src="/images/scenes/hero-wat-arun.svg" alt="Wat Arun and the Chao Phraya River at sunset (illustration)" priority sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/85 via-primary-dark/45 to-primary-dark/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/70 via-transparent to-transparent" />
+        <div className="container-x relative pb-24 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-28">
+          <p className="eyebrow !text-gold-light">{site.tagline}</p>
+          <h1 id="hero-title" className="mt-3 max-w-3xl text-white">{t.h1a} <em className="font-display italic text-gold">{t.h1b}</em></h1>
+          <p className="mt-4 max-w-xl text-base text-white/90 sm:text-lg">{t.description}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link href="/experiences" className="btn btn-gold sm:px-7">{t.primary}</Link>
+            <Link href="/destinations" className="btn btn-outline-light sm:px-7">{t.secondary}</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 03 Search */}
+      <section className="container-x relative z-10 -mt-14 sm:-mt-16" aria-label="Search experiences" id="search">
+        <SearchPanel destinations={destinations.map((d) => ({ id: d.id, name: d.name }))} categories={categories.map((c) => ({ id: c.id, name: c.name }))} types={experienceTypes} />
+      </section>
+
+      {/* 04 Destinations */}
+      <section className="section" aria-labelledby="dest-h">
+        <div className="container-x">
+          <SectionHeading title="Popular Destinations in" accent="Thailand" sub="Explore Thailand's top travel destinations and find the best things to do." />
+          <h2 id="dest-h" className="sr-only">Popular destinations</h2>
+          <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0">
+            {destinations.map((d) => <li key={d.id} className="w-[62%] shrink-0 snap-start sm:w-[42%] md:w-auto"><DestinationCard destination={d} /></li>)}
+          </ul>
+          <p className="mt-4 text-center"><Link href="/destinations" className="link">Compare all Thailand destinations</Link></p>
+        </div>
+      </section>
+
+      {/* 05 Categories */}
+      <section className="bg-white section" aria-labelledby="cat-h">
+        <div className="container-x">
+          <SectionHeading title="Explore by Category" sub="Find the perfect experience in Thailand, from cruises and island tours to wellness and dining." />
+          <h2 id="cat-h" className="sr-only">Categories</h2>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+            {categories.map((c) => <li key={c.id}><CategoryCard category={c} /></li>)}
+          </ul>
+        </div>
+      </section>
+
+      {/* 06 Featured */}
+      <section className="section" aria-labelledby="feat-h">
+        <div className="container-x">
+          <SectionHeading title="Featured" accent="Experiences" sub="A hand-picked starting selection across Thailand. Prices shown are demo data." />
+          <h2 id="feat-h" className="sr-only">Featured experiences</h2>
+          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {featured.map((p, i) => <li key={p.id}><ProductCard product={p} destination={destById[p.destinationId]} category={catById[p.categoryIds[0]]} priority={i < 2} /></li>)}
+          </ul>
+          <p className="mt-8 text-center"><Link href="/experiences" className="btn btn-outline">Browse all experiences <ArrowRight className="h-4 w-4" aria-hidden /></Link></p>
+        </div>
+      </section>
+
+      {/* 07 Discover Thailand */}
+      <section className="bg-white section" aria-labelledby="disc-h">
+        <div className="container-x">
+          <SectionHeading title="Discover" accent="Thailand" sub="Five ways to shape your trip." />
+          <h2 id="disc-h" className="sr-only">Discover Thailand</h2>
+          <ul className="grid gap-4 md:grid-cols-6 md:grid-rows-2">
+            {editorial.map((e, i) => (
+              <li key={e.href} className={`${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
+                <Link href={e.href} className="group relative block aspect-[16/10] overflow-hidden rounded-2xl md:aspect-auto md:h-64">
+                  <SceneImage src={e.img} alt="" className="transition duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/85 to-transparent" />
+                  <div className="absolute bottom-0 p-5 text-white"><h3 className="!text-2xl">{e.title}</h3><p className="mt-1 text-sm text-white/85">{e.text}</p><span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-gold-light">Explore <ArrowRight className="h-4 w-4" aria-hidden /></span></div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 08 Why */}
+      <section className="section" aria-labelledby="why-h">
+        <div className="container-x">
+          <SectionHeading title="Why" accent="Sawasdee Thai Trip" />
+          <h2 id="why-h" className="sr-only">Why Sawasdee Thai Trip</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {values.map(({ Icon, title, text }) => (
+              <li key={title} className="card p-5 text-center"><Icon className="mx-auto h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden /><h3 className="mt-3 !font-sans !text-base font-semibold">{title}</h3><p className="mt-1 text-sm text-muted">{text}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 09 Travel Guide */}
+      <section className="bg-white section" aria-labelledby="guide-h">
+        <div className="container-x">
+          <SectionHeading title="Travel" accent="Guide" sub="Practical advice to plan your trip, with links to the experiences mentioned." />
+          <h2 id="guide-h" className="sr-only">Travel guide articles</h2>
+          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {articles.map((a) => <li key={a.id}><ArticleCard article={a} destinations={destinations} categories={categories} /></li>)}
+          </ul>
+          <p className="mt-8 text-center"><Link href="/travel-guide" className="btn btn-outline">Read all travel guides</Link></p>
+        </div>
+      </section>
+
+      {/* 10 Final CTA */}
+      <section className="section">
+        <div className="container-x">
+          <div className="relative isolate overflow-hidden rounded-3xl bg-primary-dark px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+            <SceneImage src="/images/scenes/dest-phuket.svg" alt="" sizes="100vw" className="opacity-25" />
+            <div className="absolute inset-0 bg-gradient-to-b from-primary-dark/60 to-primary-dark/90" />
+            <div className="relative">
+              <h2 className="text-white">Ready for Your Thailand <em className="italic text-gold">Adventure?</em></h2>
+              <p className="mx-auto mt-3 max-w-xl text-white/85">{site.slogan} Browse experiences or talk to our local team about your plans.</p>
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link href="/experiences" className="btn btn-gold">Find Your Next Experience</Link>
+                <Link href="/contact" className="btn btn-outline-light">Contact Our Local Team</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
