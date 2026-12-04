@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getImageProps } from "next/image";
 import { ArrowRight, Compass, HeartHandshake, MapPinned, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import { catalog } from "@/lib/repositories";
 import { experienceTypes } from "@/data/categories";
@@ -19,7 +20,12 @@ export const metadata = buildMetadata({ title: homeSeo.title, description: homeS
 
 const FEATURED = ["bangkok-dinner-cruise", "mahanakhon-skywalk-tickets", "phi-phi-island-tour", "krabi-4-islands-tour", "phuket-elephant-sanctuary", "pattaya-coral-island-tour", "safari-world-bangkok", "chao-phraya-princess-cruise", "bangkok-cooking-class", "sanctuary-of-truth-tickets"];
 
+const HERO_ALT = "Wat Arun temple glowing at sunset across the Chao Phraya River, with a luxury dinner cruise boat in the foreground";
+
 export default async function HomePage() {
+  const common = { alt: HERO_ALT, quality: 80, sizes: "100vw" };
+  const { props: heroDesktop } = getImageProps({ ...common, src: "/images/hero/thailand-hero-desktop.webp", width: 1672, height: 941 });
+  const { props: heroMobile } = getImageProps({ ...common, src: "/images/hero/thailand-hero-mobile.webp", width: 753, height: 941 });
   const [destinations, categories, allProducts, articles] = await Promise.all([catalog.listDestinations(), catalog.listCategories(), catalog.listProducts(), catalog.listArticles()]);
   const featured = FEATURED.map((s) => allProducts.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => !!p);
   const destById = Object.fromEntries(destinations.map((d) => [d.id, d]));
@@ -45,15 +51,29 @@ export default async function HomePage() {
     <>
       <JsonLd data={itemListLd(featured.map((p) => ({ name: p.name, path: `/experiences/${p.slug}` })))} />
 
-      {/* 02 Hero */}
+      {/* 02 Hero: art-directed photo (landscape ≥768px, portrait crop below) */}
       <section className="relative isolate overflow-hidden bg-primary-dark text-white" aria-labelledby="hero-title">
-        <SceneImage src="/images/scenes/hero-wat-arun.svg" alt="Wat Arun and the Chao Phraya River at sunset (illustration)" priority sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/85 via-primary-dark/45 to-primary-dark/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/70 via-transparent to-transparent" />
-        <div className="container-x relative pb-24 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-28">
+        <picture>
+          <source media="(min-width: 768px)" srcSet={heroDesktop.srcSet} sizes="100vw" />
+          <img
+            src={heroMobile.src}
+            srcSet={heroMobile.srcSet}
+            sizes="100vw"
+            alt={HERO_ALT}
+            width={753}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-x-0 bottom-0 -z-10 h-[66%] w-full object-cover object-[55%_30%] md:inset-0 md:h-full md:object-[center_right]"
+          />
+        </picture>
+        {/* Readability: left-to-right on desktop, top-down on mobile. Photo stays visible. */}
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-primary-dark/85 via-primary-dark/40 via-45% to-transparent to-70% md:block" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary-dark from-38% via-primary-dark/55 via-52% to-transparent to-72% md:hidden" />
+        <div className="container-x relative flex min-h-[720px] flex-col justify-start pb-28 pt-12 sm:min-h-[600px] sm:pb-28 sm:pt-16 md:min-h-[560px] md:justify-center lg:min-h-[620px] xl:min-h-[680px]">
           <p className="eyebrow !text-gold-light">{site.tagline}</p>
-          <h1 id="hero-title" className="mt-3 max-w-3xl text-white">{t.h1a} <em className="font-display italic text-gold">{t.h1b}</em></h1>
-          <p className="mt-4 max-w-xl text-base text-white/90 sm:text-lg">{t.description}</p>
+          <h1 id="hero-title" className="mt-3 max-w-3xl text-white [text-shadow:0_2px_18px_rgb(59_13_92/0.55)]">{t.h1a} <em className="font-display italic text-gold">{t.h1b}</em></h1>
+          <p className="mt-4 max-w-xl text-base text-white/95 [text-shadow:0_1px_10px_rgb(59_13_92/0.6)] sm:text-lg">{t.description}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/experiences" className="btn btn-gold sm:px-7">{t.primary}</Link>
             <Link href="/destinations" className="btn btn-outline-light sm:px-7">{t.secondary}</Link>
