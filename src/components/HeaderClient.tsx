@@ -14,16 +14,9 @@ interface Props {
 
 export function HeaderClient({ destinations, categories, primary }: Props) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
 
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,11 +25,11 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open]);
 
-  const linkCls = "rounded-lg px-2.5 py-2 text-sm font-medium text-white/90 hover:text-gold-light";
+  const linkCls = "whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-white/90 hover:text-gold-light";
   return (
-    <header className={`sticky top-0 z-40 bg-primary-dark text-white transition-all ${scrolled ? "shadow-lg" : ""}`}>
-      <div className={`container-x flex items-center justify-between gap-3 transition-all ${scrolled ? "py-1.5" : "py-2.5 lg:py-3.5"}`}>
-        <Logo tone="light" compact={scrolled} />
+    <header className="sticky top-0 z-40 bg-primary-dark text-white shadow-[0_2px_14px_-6px_rgb(0_0_0/0.5)]">
+      <div className="container-x flex h-16 items-center justify-between gap-3 lg:h-20">
+        <Logo variant="full" className="h-12 lg:h-16" />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           <div className="group relative">
@@ -56,8 +49,8 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <div className="hidden text-white xl:block"><CurrencySelect /></div>
           <Link href="/experiences#search" aria-label="Search experiences" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"><Search className="h-5 w-5" /></Link>
-          <Link href="/my-bookings" className="hidden rounded-lg px-2.5 py-2 text-sm font-medium text-white/90 hover:text-gold-light xl:block">My Bookings</Link>
-          <Link href="/experiences" className="btn btn-gold !min-h-11 !px-4 !py-2 !text-sm max-sm:hidden"><CalendarCheck className="h-4 w-4" aria-hidden />Book Now</Link>
+          <Link href="/my-bookings" className="hidden whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-white/90 hover:text-gold-light 2xl:block">My Bookings</Link>
+          <Link href="/experiences" className="btn btn-gold !min-h-11 shrink-0 whitespace-nowrap !px-4 !py-2 !text-sm max-sm:hidden"><CalendarCheck className="h-4 w-4" aria-hidden />Book Now</Link>
           <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10 xl:hidden"><Menu className="h-6 w-6" /></button>
         </div>
       </div>
@@ -67,7 +60,7 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
           <div aria-hidden="true" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col overflow-y-auto bg-white text-ink shadow-2xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
             <div className="flex items-center justify-between border-b border-hairline bg-primary-dark px-4 py-3">
-              <Logo tone="light" compact />
+              <Logo variant="compact" className="h-10" />
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full text-white hover:bg-white/10"><X className="h-6 w-6" /></button>
             </div>
             <nav aria-label="Mobile" className="flex-1 p-3 text-base">

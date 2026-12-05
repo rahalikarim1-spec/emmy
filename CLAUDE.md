@@ -17,6 +17,8 @@ Tourism booking prototype (Phase 1) for sawasdeethaitrip.com. Next.js 16 App Rou
 9. Structured data only for visible, accurate content. No `AggregateRating`, no `Offer` on demo products.
 10. Report test results honestly. Don't claim untested behaviour passes.
 
+11. **Header/logo must stay size-stable on scroll** (see DESIGN_SYSTEM.md). Verify with `node e2e/header.cjs`.
+
 ## Commands
 ```bash
 npm run dev            # dev server
