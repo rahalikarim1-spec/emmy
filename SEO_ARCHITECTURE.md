@@ -22,7 +22,7 @@
 `src/config/keywords.ts`: per page: primary keyword, supporting cluster, intent, title, description, H1, canonical. Product/article SEO lives on the records. Preliminary: validate with competitor + keyword-difficulty research. Don't add pages per minor keyword variant.
 
 ## Metadata rules (`src/lib/seo.ts`)
-Unique title + description per page; brand suffix appended only if the title stays ≤60 chars; canonical = absolute path without query; OG/Twitter set; noindex unless `ALLOW_INDEXING` and not forced (utility/filtered/demo).
+Unique title + description per page; brand suffix " | Get & Go" appended only if the title stays ≤60 chars (homepage: "Things to Do in Thailand | Tours & Activities | Get & Go"); canonical = absolute path without query; OG/Twitter set; noindex unless `ALLOW_INDEXING` and not forced (utility/filtered/demo).
 
 ## Structured data
 Organization + WebSite (all pages), BreadcrumbList, ItemList (listings), TouristDestination, Product (no Offer while `isDemo`), Article, FAQPage. Never AggregateRating/Review.
@@ -32,3 +32,7 @@ Home → destinations, categories, featured products, articles. Destinations →
 
 ## Indexing
 Staging default: all noindex + `Disallow: /`. Launch: set `ALLOW_INDEXING=true` at build+runtime. Demo products stay noindex and out of the sitemap until real (non-demo) data replaces them; this means **no product page will be indexable until `isDemo` is false**.
+
+
+## Brand migration note
+Brand changed from Sawasdee Thai Trip to Get & Go: only title suffixes, Organization/WebSite JSON-LD name, `og:site_name`, icons and manifest changed. URLs, slugs, keyword mapping and canonical product routes are unchanged. The site is noindex and the final domain is unconfirmed, so no redirects exist. If the old domain was ever indexed: plan 301 redirects page-to-page, add the new property in Search Console, update canonicals and sitemap, then use Change of Address. Do not activate before confirmation.

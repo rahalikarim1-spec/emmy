@@ -19,8 +19,8 @@ export const homeSeo = page("/", {
   primaryKeyword: "things to do in thailand",
   supportingKeywords: ["thailand attractions", "thailand activities", "thailand tours", "thailand experiences", "thailand attraction tickets"],
   intent: "commercial",
-  title: "Things to Do in Thailand | Sawasdee Thai Trip",
-  description: "Explore Thailand's attractions, island tours, dinner cruises, cultural experiences and spa treatments. Compare experiences and plan your trip.",
+  title: "Things to Do in Thailand | Tours & Activities | Get & Go",
+  description: "Discover Thailand with Get & Go. Explore attraction tickets, Bangkok dinner cruises, island tours, cultural activities and unforgettable local experiences.",
   h1: "Discover the Best Things to Do in Thailand",
 });
 

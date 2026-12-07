@@ -71,7 +71,7 @@ const walk = (d, o = []) => { for (const f of fs.readdirSync(d, { withFileTypes:
     await p.waitForURL(/\/admin\/products$/);
     ok(/inactive/.test(await p.locator("tr", { hasText: "Test Phuket Sunset Cruise" }).locator("select").inputValue()), "status not saved");
     await p.goto(A + "/admin/products/" + newId + "/preview");
-    const t = await p.locator("main").innerText();
+    const t = (await p.locator("main").innerText()).replace(/localhost:3000/g, "SITE"); // snippet shows the configured site host (default localhost:3000), not a cost
     ok(/Preview: Test Phuket Sunset Cruise/.test(t) && !/3000|2400/.test(t.replace(/4000/, "")), "preview shows cost?");
   });
   await step("A7 admin edits do NOT change public site", async () => {

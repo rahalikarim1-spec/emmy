@@ -1,4 +1,4 @@
 export const dynamic = "force-dynamic";
 export function GET() {
-  return Response.json({ status: "ok", service: "sawasdee-thai-trip", time: new Date().toISOString() });
+  return Response.json({ status: "ok", service: "getngo", time: new Date().toISOString() });
 }

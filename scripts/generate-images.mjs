@@ -1,10 +1,9 @@
-// Generates placeholder scene artwork + logo variants into /public/images.
+// Generates placeholder scene artwork into /public/images (brand logos: see generate-brand.py).
 // Replace scenes with licensed photography before launch (same filenames or update data).
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const out = "public/images";
 mkdirSync(`${out}/scenes`, { recursive: true });
-mkdirSync(`${out}/logo`, { recursive: true });
 
 const W = 1200;
 const H = 800;
@@ -181,22 +180,5 @@ const hero = () =>
 writeFileSync(`${out}/scenes/hero-wat-arun.svg`, hero());
 for (const [name, fn] of Object.entries(scenes)) writeFileSync(`${out}/scenes/${name}.svg`, fn());
 
-// ---------- Logos ----------
-const mark = ({ roof = "#EBC166", sunC = "#FFE39A", wave = "#ffffff" } = {}) =>
-  `<g><path d="M14 36a18 18 0 0 1 36 0z" fill="${sunC}"/>
-  <path d="M3 33 Q18 32 25 19 L32 5 L39 19 Q46 32 61 33 Q45 34 39 27 L32 15 L25 27 Q19 34 3 33Z" fill="${roof}"/>
-  <path d="M26 24 L32 12 L38 24 Q34 22 32 22 Q30 22 26 24Z" fill="${roof}" opacity=".7"/>
-  <path d="M6 42 Q14 37 22 42 T38 42 T58 42" stroke="${wave}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
-const wrap = (w, h, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${inner}</svg>`;
-const wordmark = (c, c2, x = 76) =>
-  `<text x="${x}" y="28" font-family="'Playfair Display',Georgia,serif" font-size="26" font-weight="700" fill="${c}">Sawasdee</text>
-   <text x="${x}" y="52" font-family="'Playfair Display',Georgia,serif" font-size="26" font-weight="700" fill="${c2}">Thai Trip</text>`;
-writeFileSync(`${out}/logo/logo-horizontal.svg`, wrap(230, 56, `<g transform="translate(2 4)">${mark({ roof: "#C99A2E", sunC: "#EBC166", wave: "#6A1B9A" })}</g>${wordmark("#3B0D5C", "#6A1B9A")}`));
-writeFileSync(`${out}/logo/logo-white.svg`, wrap(230, 56, `<g transform="translate(2 4)">${mark()}</g>${wordmark("#ffffff", "#EBC166")}`));
-writeFileSync(`${out}/logo/logo-mono.svg`, wrap(230, 56, `<g transform="translate(2 4)">${mark({ roof: "#24152E", sunC: "#24152E", wave: "#24152E" })}</g>${wordmark("#24152E", "#24152E")}`));
-writeFileSync(`${out}/logo/logo-compact.svg`, wrap(64, 48, mark({ roof: "#C99A2E", sunC: "#EBC166", wave: "#6A1B9A" })));
-const fav = wrap(64, 64, `<rect width="64" height="64" rx="14" fill="#3B0D5C"/><g transform="translate(0 8)">${mark()}</g>`);
-writeFileSync(`${out}/logo/favicon.svg`, fav);
-mkdirSync("src/app", { recursive: true });
-writeFileSync("src/app/icon.svg", fav);
+// Logos/icons are NOT generated here any more: see scripts/generate-brand.py + generate-brand.mjs (Get & Go brand).
 console.log("images generated");

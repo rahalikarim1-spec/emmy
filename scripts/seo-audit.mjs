@@ -2,7 +2,7 @@
 // Usage: BASE=http://localhost:3102 node scripts/seo-audit.mjs   (server should run with ALLOW_INDEXING unset or true)
 import { writeFileSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:3000";
-const SITE = process.env.SITE_URL || "https://sawasdeethaitrip.com";
+const SITE = process.env.SITE_URL || "http://localhost:3000";
 const get = async (u) => { const r = await fetch(BASE + u, { redirect: "manual" }); return { status: r.status, html: r.status === 200 ? await r.text() : "" }; };
 const strip = (s) => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim();
 

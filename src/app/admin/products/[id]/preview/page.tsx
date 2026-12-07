@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { assertAdmin } from "@/lib/admin/guard";
@@ -21,5 +22,5 @@ export default async function Preview({ params }: { params: Promise<{ id: string
       <ProductCard product={p} destination={dest} category={categories.find((c) => c.id === p.categoryIds[0])} />
       <div className="space-y-3 text-sm"><p><strong>URL:</strong> /experiences/{p.slug}</p><p><strong>Duration:</strong> {formatDuration(p.durationMinutes)} · <strong>Booking mode:</strong> {p.bookingMode}{p.affiliateUrl ? ` → ${p.affiliateUrl}` : ""}</p>
         <p className="text-muted">{p.description}</p>
-        <div className="card p-3"><p className="text-xs text-muted">Search snippet</p><p className="text-lg text-[#1a0dab]">{p.seo.title}</p><p className="text-xs text-success">sawasdeethaitrip.com/experiences/{p.slug}</p><p className="text-sm text-muted">{p.seo.description}</p></div></div></div></>);
+        <div className="card p-3"><p className="text-xs text-muted">Search snippet</p><p className="text-lg text-[#1a0dab]">{p.seo.title}</p><p className="text-xs text-success">{site.url.replace(/^https?:\/\//, "")}/experiences/{p.slug}</p><p className="text-sm text-muted">{p.seo.description}</p></div></div></div></>);
 }

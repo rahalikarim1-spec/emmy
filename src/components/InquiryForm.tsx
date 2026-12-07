@@ -46,7 +46,7 @@ export function InquiryForm({ mode, productName, productSlug = "", date = "", ad
       <label className="block text-sm font-semibold">Full name<input name="name" required autoComplete="name" className="input mt-1 font-normal" /></label>
       <label className="block text-sm font-semibold">Email<input name="email" type="email" required autoComplete="email" className="input mt-1 font-normal" /></label>
       <label className="block text-sm font-semibold">{mode === "contact" ? "How can we help?" : "Notes (optional)"}
-        <textarea name="message" rows={4} required={mode === "contact"} defaultValue={mode === "contact" && productName ? `Hello, I am interested in the ${productName}. Could you please provide availability and booking information?` : ""} className="input mt-1 font-normal" /></label>
+        <textarea name="message" rows={4} required={mode === "contact"} defaultValue={mode === "contact" && productName ? `Hello Get & Go, I am interested in the ${productName}. Could you please provide more information?` : ""} className="input mt-1 font-normal" /></label>
       {mode === "demo-checkout" && <p className="rounded-xl bg-canvas p-3 text-xs text-muted">Payment step intentionally omitted: live payments are not enabled. No card details are collected.</p>}
       {state === "error" && <p role="alert" className="text-sm text-red-700">{err}</p>}
       <button type="submit" disabled={state === "sending"} className="btn btn-gold w-full">{state === "sending" ? "Sending…" : mode === "demo-checkout" ? "Complete demo checkout" : mode === "inquiry" ? "Send booking inquiry" : "Send message"}</button>

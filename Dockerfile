@@ -12,7 +12,7 @@ COPY . .
 # ALLOW_INDEXING is read while pages are prerendered: it is a BUILD-time switch, not a runtime one.
 ARG ALLOW_INDEXING=false
 ENV ALLOW_INDEXING=$ALLOW_INDEXING
-ARG NEXT_PUBLIC_SITE_URL=https://sawasdeethaitrip.com
+ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ARG NEXT_PUBLIC_WHATSAPP_NUMBER=
 ARG NEXT_PUBLIC_LINE_URL=
 ARG NEXT_PUBLIC_CONTACT_EMAIL=

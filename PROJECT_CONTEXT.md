@@ -1,7 +1,10 @@
 # Project context
 
 ## Business
-- **Brand:** Sawasdee Thai Trip, sawasdeethaitrip.com. Slogan: *Say Hello to Your Next Adventure.* Tagline: *Discover. Book. Experience.*
+- **Brand:** **Get & Go** (digital identifier GETNGO). Tagline: *Discover. Book. Go.* Positioning: *Your Gateway to Unforgettable Experiences.* Meaning: get your experience, book it easily, go enjoy your adventure. Feels like a modern international travel-technology platform, not a traditional local agency.
+- **Brand history:** the previous brand "Sawasdee Thai Trip" (sawasdeethaitrip.com, slogan "Say Hello to Your Next Adventure.") is **discontinued**; its assets are deprecated and must not be restored. Rebrand done on branch `feature/getngo-rebranding` (checkpoint tag `checkpoint-pre-getngo`).
+- **Domain:** final domain **pending confirmation** (`getngo.com` is only a suggestion, not purchased). Public URL = `NEXT_PUBLIC_SITE_URL`. Proposed mailboxes info@, booking@, sales@, support@, partners@ are env-based and unset until the domain is confirmed.
+- **B2B:** brand is prepared for future supplier partnerships (cruise, attraction, island tour, spa, restaurant, hotel, events, transport, local experiences). No supplier agreements, licences or authorisations exist or are claimed.
 - **Proposition:** discover, compare and book activities and experiences across Thailand.
 - **Audience:** international tourists visiting Thailand. Phase 1 language: English only (architecture ready for more; see `src/i18n`).
 - **Benchmarks:** commercial usability of Klook / GetYourGuide / Viator, with an authentic Thai identity.

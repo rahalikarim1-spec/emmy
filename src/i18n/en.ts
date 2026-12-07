@@ -13,7 +13,7 @@ export const en = {
     h1a: "Discover the Best Things to Do in",
     h1b: "Thailand",
     description:
-      "Discover extraordinary experiences, from Bangkok dinner cruises to tropical island adventures. Explore, compare, and plan your perfect Thai trip.",
+      "Discover unforgettable Thailand experiences, from Bangkok dinner cruises and famous attractions to tropical island tours and relaxing wellness escapes.",
     primary: "Explore Activities",
     secondary: "View Destinations",
   },

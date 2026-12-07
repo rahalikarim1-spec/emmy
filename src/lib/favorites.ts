@@ -1,7 +1,7 @@
 "use client";
 import { createLocalStore } from "./client-store";
 
-const store = createLocalStore<string[]>("stt:favorites", []);
+const store = createLocalStore<string[]>("getngo:favorites", []);
 export function useFavorites() {
   const ids = store.useValue();
   const toggle = (id: string) => {

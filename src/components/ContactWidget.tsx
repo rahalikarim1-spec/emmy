@@ -28,8 +28,8 @@ export function ContactWidget() {
   if (pathname.startsWith("/admin")) return null;
 
   const msg = productName
-    ? `Hello, I am interested in the ${productName}. Could you please provide availability and booking information?`
-    : "Hello, I would like help planning my trip to Thailand.";
+    ? `Hello Get & Go, I am interested in the ${productName}. Could you please provide more information?`
+    : "Hello Get & Go, I would like help planning my trip to Thailand.";
   const wa = whatsappLink(msg);
   const mail = mailtoLink(productName ? `Enquiry: ${productName}` : "Thailand trip enquiry", msg);
 
@@ -45,11 +45,11 @@ export function ContactWidget() {
   return (
     <div className="fixed right-4 z-40 md:!bottom-6" style={{ bottom }}>
       {open && (
-        <div ref={panel} id="contact-panel" role="dialog" aria-label="Contact our local team" className="absolute bottom-16 right-0 w-[min(20rem,calc(100vw-2rem))] origin-bottom-right rounded-2xl border border-hairline bg-white p-4 text-ink shadow-2xl">
+        <div ref={panel} id="contact-panel" role="dialog" aria-label="Contact the Get & Go local team" className="absolute bottom-16 right-0 w-[min(20rem,calc(100vw-2rem))] origin-bottom-right rounded-2xl border border-hairline bg-white p-4 text-ink shadow-2xl">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="font-display text-lg font-bold leading-snug text-primary-dark">Need help planning your Thailand trip?</p>
-              <p className="mt-1 text-sm text-muted">Connect with our local team.</p>
+              <p className="font-display text-lg font-bold leading-snug text-primary-dark">Need help planning your trip?</p>
+              <p className="mt-1 text-sm text-muted">Connect with the Get & Go local team.</p>
             </div>
             <button type="button" onClick={() => { setOpen(false); btn.current?.focus(); }} aria-label="Close contact panel" className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-canvas"><X className="h-5 w-5" /></button>
           </div>

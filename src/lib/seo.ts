@@ -13,7 +13,7 @@ interface MetaInput {
 
 export function buildMetadata({ title, description, path, image, noindex, type = "website" }: MetaInput): Metadata {
   const index = site.allowIndexing && !noindex;
-  const img = absoluteUrl(image ?? "/images/scenes/hero-wat-arun.svg");
+  const img = absoluteUrl(image ?? "/images/brand/getngo-social.png");
   const suffix = ` | ${site.name}`;
   const full = title.includes(site.name) || title.length + suffix.length > 60 ? title : title + suffix;
   return {
@@ -47,7 +47,7 @@ export const organizationLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: absoluteUrl("/images/logo/favicon.svg"),
+  logo: absoluteUrl("/images/brand/getngo-icon.png"),
   description: site.description,
 };
 

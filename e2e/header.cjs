@@ -23,7 +23,7 @@ const widths = [296, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
       for (let i = 0; i < 3; i++) for (const y of [0, 30, 300, 900, 30, 0]) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(60); seen.add(await p.evaluate(() => { const hd = document.querySelector("header"); const r = hd.querySelector("a[href='/'] img").getBoundingClientRect(); return [hd.getBoundingClientRect().height, r.width, r.height, hd.getBoundingClientRect().top].map((n) => n.toFixed(1)).join("/"); })); }
       const cls = await p.evaluate(() => window.__cls); const logoShift = await p.evaluate(() => window.__logoShift);
       const stable = seen.size === 1;
-      const ok = !before.overlap && before.overflow <= 0 && stable && !logoShift && cls < 0.1 && before.alt === "Sawasdee Thai Trip — Home";
+      const ok = !before.overlap && before.overflow <= 0 && stable && !logoShift && cls < 0.1 && before.alt === "Get & Go — Home";
       if (!ok) bad++;
       rows.push(`${ok ? "PASS" : "FAIL"} ${String(w).padStart(4)} ${path.padEnd(36)} logo ${before.logoW}x${before.logoH} header ${before.headerH} gapToNext ${before.gapToNext} overflow ${before.overflow} stable-while-scrolling ${stable} CLS ${cls.toFixed(4)} logoShifted ${logoShift} navWrap ${before.rowWrap} img ${before.natural} attrs ${before.attrs}`);
       await p.close();

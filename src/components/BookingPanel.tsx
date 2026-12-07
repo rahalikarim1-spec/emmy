@@ -30,7 +30,7 @@ export function BookingPanel({ product }: { product: PublicProduct }) {
   const q = new URLSearchParams({ product: product.slug, date, adults: String(adults), children: String(children) });
   const est = currency !== "THB" ? Math.round(total * site.currencies[currency].rate) : null;
 
-  const wa = whatsappLink(`Hello, I am interested in the ${product.name}. Could you please provide availability and booking information?`);
+  const wa = whatsappLink(`Hello Get & Go, I am interested in the ${product.name}. Could you please provide more information?`);
   const ready = !!date;
 
   let cta: React.ReactNode;

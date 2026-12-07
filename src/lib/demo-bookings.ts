@@ -14,6 +14,6 @@ export interface DemoBooking {
   email: string;
   createdAt: string;
 }
-const store = createLocalStore<DemoBooking[]>("stt:demo-bookings", []);
+const store = createLocalStore<DemoBooking[]>("getngo:demo-bookings", []);
 export const useDemoBookings = store.useValue;
 export const addDemoBooking = (b: DemoBooking) => store.write([b, ...store.read()]);

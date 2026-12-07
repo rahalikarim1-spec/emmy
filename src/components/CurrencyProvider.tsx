@@ -3,7 +3,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import { createLocalStore } from "@/lib/client-store";
 import { site, type CurrencyCode } from "@/lib/site";
 
-const store = createLocalStore<CurrencyCode>("stt:currency", "THB");
+const store = createLocalStore<CurrencyCode>("getngo:currency", "THB");
 const Ctx = createContext<{ currency: CurrencyCode; setCurrency: (c: CurrencyCode) => void }>({ currency: "THB", setCurrency: () => {} });
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {

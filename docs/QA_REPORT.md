@@ -58,3 +58,13 @@ Remaining info items: `/terms-and-conditions` and `/affiliate-disclosure` descri
 ## 6. Other
 - `tsc --noEmit` clean; production build succeeds (67+ static pages).
 - Standalone output verified in the Dockerfile's layout (health 200, static asset 200). **NOT TESTED:** `docker build`/`compose up` (no Docker daemon in this environment).
+
+## Rebrand regression (Sawasdee Thai Trip → Get & Go), 2026-12-07
+Branch `feature/getngo-rebranding`, production build with `ALLOW_INDEXING=false`, servers 3100/3101/3102.
+- `e2e/journeys.cjs`: 12/12 (J9/J10 expectations updated for the new widget copy: dialog name "Contact the Get & Go local team", heading "Need help planning your trip?").
+- `e2e/admin.cjs`: 10/10 (A6 regex now ignores the site host shown in the SEO snippet; supplier-cost leak scan A9/A10 clean).
+- `e2e/viewports.cjs`: no overflow, console errors, sticky/fixed/bottom-bar conflicts. Only known <44px targets: the three search-panel selects (pre-existing).
+- `e2e/header.cjs`: ALL PASS at 296/360/390/430/768/1024/1280/1440/1920 (logo + header constant under repeated scrolling, CLS < 0.1, logo never a layout-shift source).
+- `scripts/seo-audit.mjs` (SITE_URL=http://localhost:3000): 0 FAIL, 58 pages crawled, internal links resolve.
+- Lint: not run, ESLint is not installed in this project (no lint script). TypeScript: `tsc --noEmit` clean.
+- Docker build and a public preview remain unverified/unavailable.

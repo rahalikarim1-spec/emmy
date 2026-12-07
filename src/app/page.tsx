@@ -71,7 +71,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 hidden bg-gradient-to-r from-primary-dark/85 via-primary-dark/40 via-45% to-transparent to-70% md:block" />
         <div className="absolute inset-0 bg-gradient-to-b from-primary-dark from-38% via-primary-dark/55 via-52% to-transparent to-72% md:hidden" />
         <div className="container-x relative flex min-h-[720px] flex-col justify-start pb-28 pt-12 sm:min-h-[600px] sm:pb-28 sm:pt-16 md:min-h-[560px] md:justify-center lg:min-h-[620px] xl:min-h-[680px]">
-          <p className="eyebrow !text-gold-light">{site.tagline}</p>
+          <p className="eyebrow !text-gold-light">{site.tagline.toUpperCase()}</p>
           <h1 id="hero-title" className="mt-3 max-w-3xl text-white [text-shadow:0_2px_18px_rgb(59_13_92/0.55)]">{t.h1a} <em className="font-display italic text-gold">{t.h1b}</em></h1>
           <p className="mt-4 max-w-xl text-base text-white/95 [text-shadow:0_1px_10px_rgb(59_13_92/0.6)] sm:text-lg">{t.description}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -143,8 +143,8 @@ export default async function HomePage() {
       {/* 08 Why */}
       <section className="section" aria-labelledby="why-h">
         <div className="container-x">
-          <SectionHeading title="Why" accent="Sawasdee Thai Trip" />
-          <h2 id="why-h" className="sr-only">Why Sawasdee Thai Trip</h2>
+          <SectionHeading title="Why" accent={site.name} />
+          <h2 id="why-h" className="sr-only">Why {site.name}</h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {values.map(({ Icon, title, text }) => (
               <li key={title} className="card p-5 text-center"><Icon className="mx-auto h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden /><h3 className="mt-3 !font-sans !text-base font-semibold">{title}</h3><p className="mt-1 text-sm text-muted">{text}</p></li>

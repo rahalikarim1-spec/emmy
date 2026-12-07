@@ -12,12 +12,13 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: Things to Do in Thailand`, template: `%s | ${site.name}` },
+  title: { default: `Things to Do in Thailand | Tours & Activities | ${site.name}`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   // Staging protection: noindex unless ALLOW_INDEXING=true. Individual pages can still force noindex.
   robots: site.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: "/images/logo/favicon.svg" },
+  icons: { icon: [{ url: "/images/brand/getngo-icon.svg", type: "image/svg+xml" }, { url: "/images/brand/getngo-icon.png", type: "image/png" }], apple: "/images/brand/getngo-apple-touch-icon.png" },
+  manifest: "/manifest.webmanifest",
 };
 export const viewport: Viewport = { themeColor: "#3B0D5C", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
