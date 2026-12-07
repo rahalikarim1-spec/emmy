@@ -1,3 +1,4 @@
+import { isIllustrative } from "./media";
 import type { Metadata } from "next";
 import { absoluteUrl, site } from "./site";
 
@@ -11,7 +12,9 @@ interface MetaInput {
   type?: "website" | "article";
 }
 
-export function buildMetadata({ title, description, path, image, noindex, type = "website" }: MetaInput): Metadata {
+export function buildMetadata({ title, description, path, image: rawImage, noindex, type = "website" }: MetaInput): Metadata {
+  // Illustrative/AI images are never promoted as a page's social or structured-data image; the brand image is used instead.
+  const image = isIllustrative(rawImage) ? undefined : rawImage;
   const index = site.allowIndexing && !noindex;
   // Pages without an authentic photograph fall back to the Get & Go brand image (not a product photo).
   const img = absoluteUrl(image ?? "/images/brand/getngo-social.png");

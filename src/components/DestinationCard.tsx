@@ -9,7 +9,7 @@ export function DestinationCard({ destination, className = "" }: { destination: 
   return (
     <Link href={`/${destination.slug}`} className={`group relative block aspect-[3/4] overflow-hidden rounded-xl border border-hairline bg-surface-muted ${className}`} aria-label={`Explore things to do in ${destination.name}`}>
       <Photo src={destination.image} alt={`${destination.name}, Thailand`} sizes="(max-width: 768px) 70vw, 20vw" className="transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
-      {hasPhoto && <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/85 via-primary-dark/15 to-transparent" />}
+      {hasPhoto && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />}
       <div className={`absolute inset-x-0 bottom-0 p-4 ${hasPhoto ? "text-white" : "text-ink"}`}>
         <h3 className="!text-xl font-bold">{destination.name}</h3>
         <p className={`mt-1 line-clamp-2 text-sm ${hasPhoto ? "text-white/85" : "text-muted"}`}>{destination.tagline}</p>

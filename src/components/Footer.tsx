@@ -31,7 +31,7 @@ export async function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:justify-between">
           <p>© {year} {site.name}. All rights reserved.</p>
-          <p>Prototype: prices, availability and operators shown are demo data. No payments are processed.</p>
+          <p>Prototype: prices, availability and operators shown are demo data, and images are illustrative AI-generated visuals. No payments are processed.</p>
         </div>
       </div>
     </footer>

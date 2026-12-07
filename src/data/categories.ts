@@ -1,19 +1,20 @@
 import type { Category } from "@/lib/types";
+import { mediaUrl } from "./media";
 
 export const categories: Category[] = [
-  { id: "dinner-cruises", slug: "dinner-cruises", name: "Dinner Cruises", icon: "ship",
+  { id: "dinner-cruises", slug: "dinner-cruises", image: mediaUrl("bangkok-dinner-cruise-cover"), name: "Dinner Cruises", icon: "ship",
     description: "Evening river cruises with dinner, views of illuminated temples and skyline." },
-  { id: "attractions", slug: "attractions", name: "Attraction Tickets", icon: "ticket",
+  { id: "attractions", slug: "attractions", image: mediaUrl("mahanakhon-skywalk-tickets-cover"), name: "Attraction Tickets", icon: "ticket",
     description: "Tickets for viewpoints, wildlife parks, theme parks and cultural landmarks." },
-  { id: "island-tours", slug: "island-tours", name: "Island Tours", icon: "palmtree",
+  { id: "island-tours", slug: "island-tours", image: mediaUrl("phi-phi-island-tour-cover"), name: "Island Tours", icon: "palmtree",
     description: "Day trips by speedboat or longtail to Thailand's most beautiful islands." },
-  { id: "private-tours", slug: "private-tours", name: "Private Tours", icon: "users",
+  { id: "private-tours", slug: "private-tours", image: mediaUrl("phuket-private-yacht-charter-cover"), name: "Private Tours", icon: "users",
     description: "Private yachts and guided days built around your group." },
-  { id: "spa-and-wellness", slug: "spa-and-wellness", name: "Spa & Wellness", icon: "flower",
+  { id: "spa-and-wellness", slug: "spa-and-wellness", image: mediaUrl("bangkok-thai-massage-spa-package-cover"), name: "Spa & Wellness", icon: "flower",
     description: "Traditional Thai massage, spa packages and relaxation." },
-  { id: "food-and-dining", slug: "food-and-dining", name: "Food & Dining", icon: "utensils",
+  { id: "food-and-dining", slug: "food-and-dining", image: mediaUrl("bangkok-cooking-class-cover"), name: "Food & Dining", icon: "utensils",
     description: "Cooking classes, food tours and memorable dining experiences." },
-  { id: "tours-activities", slug: "tours-activities", name: "Tours & Activities", icon: "compass",
+  { id: "tours-activities", slug: "tours-activities", image: mediaUrl("phuket-elephant-sanctuary-cover"), name: "Tours & Activities", icon: "compass",
     description: "Guided tours, wildlife encounters and active days out." },
   { id: "events-and-shows", slug: "events-and-shows", name: "Events & Shows", icon: "calendar",
     description: "Cabaret, cultural performances and seasonal events." },

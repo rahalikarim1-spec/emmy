@@ -13,7 +13,20 @@ for (const f of files) {
     else if (!existsSync(join("public", ref)) && !/\/images\/photos\//.test(ref)) { console.log(`FAIL missing file: ${ref} in ${f}`); bad++; }
   }
 }
-const products = readFileSync("src/data/products.ts", "utf8");
-if (/"images": \[\s*"/.test(products)) { console.log("FAIL products.ts contains image references (expected empty arrays until authentic photos exist)"); bad++; }
-console.log(bad ? `${bad} problem(s)` : `PASS image references: ${checked} literals checked, all resolve; no generated scenes referenced; product image arrays empty`);
+// Media registry checks (src/data/media.ts): files exist, sizes sane, provenance recorded, no AI asset marked production-eligible.
+const reg = readFileSync("src/data/media.ts", "utf8");
+const rows = [...reg.matchAll(/"url": "([^"]+)"[\s\S]*?"width": (\d+),[\s\S]*?"height": (\d+),[\s\S]*?"source": "([^"]+)"[\s\S]*?"productionEligible": (true|false)/g)];
+let regBad = 0;
+for (const [, url, w, h, source, elig] of rows) {
+  const f = join("public", url);
+  if (!existsSync(f)) { console.log(`FAIL registry file missing: ${url}`); regBad++; continue; }
+  const kb = statSync(f).size / 1024;
+  if (kb > 300) { console.log(`FAIL oversized (${Math.round(kb)} KB > 300): ${url}`); regBad++; }
+  if (+w > 1600) { console.log(`FAIL width > 1600: ${url}`); regBad++; }
+  if (/^(ai-generated-promotional|provisional-representative)$/.test(source) && elig === "true") { console.log(`FAIL AI/provisional asset marked production-eligible: ${url}`); regBad++; }
+}
+const mediaFiles = readdirSync("public/images/media").filter((f) => /\.webp$/.test(f));
+for (const f of mediaFiles) if (!reg.includes(`/images/media/${f}`)) { console.log(`FAIL unregistered media file: ${f}`); regBad++; }
+bad += regBad;
+console.log(bad ? `${bad} problem(s)` : `PASS image references: ${checked} literals checked, all resolve; ${rows.length} registry assets verified (files exist, <=300 KB, <=1600 px, no AI asset production-eligible, no unregistered files); no generated scenes referenced`);
 process.exitCode = bad ? 1 : 0;

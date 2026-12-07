@@ -29,3 +29,10 @@
 
 ## Suggested next steps (priority)
 1. Source/commission supplier photography → fill the empty image slots. 2. Confirm business identity + contact channels. 3. Pick DB + implement repository + auth. 4. Real supplier/product data (flip `isDemo`). 5. GA4/GTM + consent. 6. Launch checklist: set `ALLOW_INDEXING=true` (build+runtime), submit sitemap.
+
+
+## Visual production & Canva media integration (branch `feature/getngo-media-integration`, from V2 `16e90f5`)
+- 27 provisional AI-generated images (Canva generate-image, 1600x1067 WebP, 52-202 KB) placed in all photographic containers: homepage editorial/category/destination/featured, 5 destinations, 7 active categories, 13 product covers (+5 second gallery images), 6 travel guides. 0 authentic/licensed assets. See `docs/IMAGE_MANIFEST.md` (registry, source classification, replacement checklist, missing-photo briefs).
+- Registry `src/data/media.ts` (typed `MediaAsset`: source, licence, approval, production eligibility, focal point). `Photo` reads focal point and renders the "Illustrative image" label; `ProductGallery` has arrows/keyboard/swipe/thumbnails, single-image layout, no duplicates.
+- Illustrative images are excluded from OG and JSON-LD; footer discloses AI imagery; hero/logo/brand assets untouched; indexing disabled.
+- Canva connector: cannot search Canva stock; own designs are unrelated documents (not used); generate-image result previews are 200 px, so full-resolution files were obtained by wrapping each image in a design and exporting JPG (needs `export-download.canva.com` allowed).

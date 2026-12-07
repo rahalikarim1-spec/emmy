@@ -16,6 +16,8 @@ export interface TourismProduct {
   images: string[];
   /** Future: per-asset alt text, source, usage permission and licence status (not yet used by the UI). */
   media?: MediaAsset[];
+  /** Optional supplier-provided video URL (https). Not rendered unless rights are established. */
+  videoUrl?: string;
   durationMinutes?: number;
   priceTHB: number;
   /** Adult price is `priceTHB`. Present only where child pricing applies. */
@@ -153,13 +155,34 @@ export interface Article {
   seo: { title: string; description: string; primaryKeyword: string; supportingKeywords: string[] };
 }
 
-/** Future media architecture (documented, not yet wired into the UI or a media backend). */
+/** How an image was obtained. Never classify AI imagery as supplier photography. */
+export type MediaSource = "supplier-approved" | "original" | "licensed-canva" | "licensed-stock" | "ai-generated-promotional" | "provisional-representative";
+
+/**
+ * Per-asset metadata (single source of truth in `src/data/media.ts`). Public-safe: contains no supplier cost or supplierId.
+ * `provisional` assets are shown with a discreet "Illustrative image" label and must be replaced before commercial launch.
+ */
 export interface MediaAsset {
+  id: string;
   kind: "image" | "video";
+  /** Local path (/images/media/...) or https URL. */
   url: string;
-  role: "cover" | "gallery" | "destination" | "category" | "supplier-video";
-  alt?: string;
-  source?: string; // photographer / supplier / agency
-  usagePermission?: "pending" | "granted" | "restricted";
-  licenceStatus?: "not-sourced" | "licensed" | "owned" | "supplier-provided";
+  role: "cover" | "gallery" | "destination" | "category" | "editorial" | "hero" | "supplier-video";
+  alt: string;
+  width: number;
+  height: number;
+  /** CSS object-position for cropping, e.g. "50% 40%". */
+  focal?: string;
+  source: MediaSource;
+  /** Tool / supplier / photographer name. */
+  credit?: string;
+  sourceUrl?: string;
+  supplierRef?: string;
+  usagePermission: "pending" | "granted" | "restricted";
+  licenceStatus: "not-sourced" | "licensed" | "owned" | "supplier-provided" | "ai-generated-no-third-party-rights-verified";
+  approval: "unapproved" | "prototype-only" | "approved";
+  /** False for provisional/AI imagery: not eligible for a commercial launch. */
+  productionEligible: boolean;
+  /** True when the picture is a representative scene, not the actual supplier product/vessel/venue. Triggers the on-page label. */
+  illustrative: boolean;
 }

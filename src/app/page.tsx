@@ -3,6 +3,8 @@ import { getImageProps } from "next/image";
 import { ArrowRight, Compass, HeartHandshake, MapPinned, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import { catalog } from "@/lib/repositories";
 import { experienceTypes } from "@/data/categories";
+import { Photo } from "@/components/Photo";
+import { mediaUrl } from "@/lib/media";
 import { homeSeo } from "@/config/keywords";
 import { buildMetadata, itemListLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -33,11 +35,11 @@ export default async function HomePage() {
   const t = en.hero;
 
   const editorial = [
-    { title: "Bangkok city experiences", href: "/bangkok", text: "Temples, river cruises and skyline views." },
-    { title: "Tropical island adventures", href: "/categories/island-tours", text: "Boat days across the Andaman Sea and Gulf of Thailand." },
-    { title: "Thai culture", href: "/pattaya/attractions", text: "Wooden temples, performances and local heritage." },
-    { title: "Food and dining", href: "/categories/food-and-dining", text: "Cooking classes and dining worth planning a day around." },
-    { title: "Wellness and relaxation", href: "/categories/spa-and-wellness", text: "Traditional massage and spa time." },
+    { image: "dest-bangkok", title: "Bangkok city experiences", href: "/bangkok", text: "Temples, river cruises and skyline views." },
+    { image: "phi-phi-island-tour-cover", title: "Tropical island adventures", href: "/categories/island-tours", text: "Boat days across the Andaman Sea and Gulf of Thailand." },
+    { image: "sanctuary-of-truth-tickets-cover", title: "Thai culture", href: "/pattaya/attractions", text: "Wooden temples, performances and local heritage." },
+    { image: "bangkok-cooking-class-cover", title: "Food and dining", href: "/categories/food-and-dining", text: "Cooking classes and dining worth planning a day around." },
+    { image: "bangkok-thai-massage-spa-package-cover", title: "Wellness and relaxation", href: "/categories/spa-and-wellness", text: "Traditional massage and spa time." },
   ];
   const values = [
     { Icon: MapPinned, title: "Local Knowledge", text: "Destination guides written around how trips actually work on the ground." },
@@ -104,7 +106,7 @@ export default async function HomePage() {
           <SectionHeading title="Explore by Category" sub="Find the perfect experience in Thailand, from cruises and island tours to wellness and dining." />
           <h2 id="cat-h" className="sr-only">Categories</h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
-            {categories.map((c) => <li key={c.id}><CategoryCard category={c} /></li>)}
+            {categories.map((c) => <li key={c.id} className="h-full"><CategoryCard category={c} /></li>)}
           </ul>
         </div>
       </section>
@@ -129,9 +131,10 @@ export default async function HomePage() {
           <ul className="grid gap-4 md:grid-cols-6 md:grid-rows-2">
             {editorial.map((e, i) => (
               <li key={e.href} className={`${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
-                {/* Empty neutral frame until authentic photography exists (no generated imagery). */}
                 <Link href={e.href} className="group relative flex aspect-[16/10] flex-col justify-end overflow-hidden rounded-xl border border-hairline bg-surface-muted p-5 md:aspect-auto md:h-64">
-                  <h3 className="!text-xl text-ink">{e.title}</h3><p className="mt-1 text-sm text-muted">{e.text}</p><span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden /></span>
+                  <Photo src={mediaUrl(e.image)} alt="" label labelPosition="bottom-right" sizes={i < 2 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"} className="transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" aria-hidden />
+                  <div className="relative text-white"><h3 className="!text-xl text-white">{e.title}</h3><p className="mt-1 text-sm text-white/90">{e.text}</p><span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-gold-light">Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden /></span></div>
                 </Link>
               </li>
             ))}

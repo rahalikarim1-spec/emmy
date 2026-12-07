@@ -83,3 +83,7 @@ Branch `feature/getngo-uiux-v2` from `c7675ee`. Production build, `ALLOW_INDEXIN
 - Fixes found while testing: `viewports.cjs` was matching the old "Check Availability" casing; the FAB overlapped the sticky bar when its price wrapped (bar no longer reserves space; FAB offset raised to 6.5rem above the bar); a stray 404 scene reference on three listing pages (hero image props removed).
 - Before/after screenshots: `docs/v2-screenshots/before` (c7675ee) and `/after`.
 - Caveat: the v2-audit detectors were not run against the old build as a positive control.
+
+
+## Visual production phase (feature/getngo-media-integration)
+Production build `ALLOW_INDEXING=false`, servers 3100/3101/3102. tsc clean; journeys 12/12; admin 10/10 (A10 no supplier data leaks); header ALL PASS (CLS <= 0.0133); v2-audit PASS (buttons + only registered media images, no broken requests, 9 widths x 18 pages); viewports: no overflow/console errors/fixed overlaps (3 pre-existing search `<select>` 32px targets); SEO crawl 0 FAIL; validate:images PASS (27 registry assets). Screenshots: `docs/media-screenshots/` (JPEG, desktop 1440 + mobile 390, 20 pages each) and `contact-sheet.jpg`. Not run: Lighthouse, real-device swipe test, Docker build.

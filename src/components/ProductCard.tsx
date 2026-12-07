@@ -13,7 +13,7 @@ export function ProductCard({ product, destination, category, priority }: { prod
   return (
     <article className="card flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[4/3] bg-surface-muted">
-        {product.images[0] && <Link href={href} tabIndex={-1} aria-hidden="true"><Photo src={product.images[0]} alt="" priority={priority} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" /></Link>}
+        {product.images[0] && <Link href={href} tabIndex={-1} aria-hidden="true"><Photo src={product.images[0]} alt="" label priority={priority} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" /></Link>}
         {product.isDemo && <span className="absolute left-3 top-3 rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-muted">Demo data</span>}
         <div className="absolute right-2 top-2"><FavoriteButton productId={product.id} name={product.name} /></div>
       </div>

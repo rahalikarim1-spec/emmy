@@ -1,3 +1,4 @@
+import { isIllustrative } from "@/lib/media";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Clock, MapPin, X } from "lucide-react";
@@ -50,7 +51,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const ld: Record<string, unknown> = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.shortDescription,
-    ...(p.images.length ? { image: p.images.map(absoluteUrl) } : {}), sku: p.sku, brand: { "@type": "Brand", name: site.name }, url: absoluteUrl(`/experiences/${p.slug}`),
+    ...(p.images.filter((i) => !isIllustrative(i)).length ? { image: p.images.filter((i) => !isIllustrative(i)).map(absoluteUrl) } : {}), sku: p.sku, brand: { "@type": "Brand", name: site.name }, url: absoluteUrl(`/experiences/${p.slug}`),
   };
   // Offers only when pricing is real. Demo pricing is never published as structured data.
   if (!p.isDemo) ld.offers = { "@type": "Offer", priceCurrency: "THB", price: p.priceTHB, url: absoluteUrl(`/experiences/${p.slug}`) };

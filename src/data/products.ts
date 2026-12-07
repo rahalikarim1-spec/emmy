@@ -1,4 +1,5 @@
 import type { TourismProduct } from "@/lib/types";
+import { productImages } from "./media";
 
 // DEMO DATA: prices, durations and operators are placeholders, not supplier-verified.
 export const products: TourismProduct[] = [
@@ -20,7 +21,7 @@ export const products: TourismProduct[] = [
       "Live entertainment on selected departures",
       "Hotel transfer options available on request"
     ],
-    "images": [],
+    "images": productImages("bangkok-dinner-cruise"),
     "durationMinutes": 150,
     "priceTHB": 1590,
     "childPriceTHB": 1190,
@@ -79,7 +80,7 @@ export const products: TourismProduct[] = [
       "Views of Rama VIII Bridge and the old city",
       "Buffet with Thai and international dishes"
     ],
-    "images": [],
+    "images": productImages("chao-phraya-princess-cruise"),
     "durationMinutes": 120,
     "priceTHB": 1290,
     "childPriceTHB": 990,
@@ -135,7 +136,7 @@ export const products: TourismProduct[] = [
       "Glass-floor experience",
       "360-degree skyline views"
     ],
-    "images": [],
+    "images": productImages("mahanakhon-skywalk-tickets"),
     "durationMinutes": 90,
     "priceTHB": 990,
     "childPriceTHB": 790,
@@ -190,7 +191,7 @@ export const products: TourismProduct[] = [
       "Marine park shows",
       "Good fit for families"
     ],
-    "images": [],
+    "images": productImages("safari-world-bangkok"),
     "durationMinutes": 360,
     "priceTHB": 1450,
     "childPriceTHB": 1250,
@@ -246,7 +247,7 @@ export const products: TourismProduct[] = [
       "Ingredient and market introduction",
       "Eat what you cook"
     ],
-    "images": [],
+    "images": productImages("bangkok-cooking-class"),
     "durationMinutes": 210,
     "priceTHB": 1350,
     "supplierCostTHB": 980,
@@ -302,7 +303,7 @@ export const products: TourismProduct[] = [
       "Relaxing treatment rooms",
       "Flexible time slots"
     ],
-    "images": [],
+    "images": productImages("bangkok-thai-massage-spa-package"),
     "durationMinutes": 120,
     "priceTHB": 1200,
     "supplierCostTHB": 800,
@@ -357,7 +358,7 @@ export const products: TourismProduct[] = [
       "Seaside setting",
       "Cultural performances on selected days"
     ],
-    "images": [],
+    "images": productImages("sanctuary-of-truth-tickets"),
     "durationMinutes": 150,
     "priceTHB": 550,
     "childPriceTHB": 275,
@@ -413,7 +414,7 @@ export const products: TourismProduct[] = [
       "Beach time on Coral Island",
       "Optional water activities"
     ],
-    "images": [],
+    "images": productImages("pattaya-coral-island-tour"),
     "durationMinutes": 420,
     "priceTHB": 1100,
     "childPriceTHB": 900,
@@ -470,7 +471,7 @@ export const products: TourismProduct[] = [
       "Snorkelling stops",
       "Scenic limestone cliffs"
     ],
-    "images": [],
+    "images": productImages("phi-phi-island-tour"),
     "durationMinutes": 540,
     "priceTHB": 2190,
     "childPriceTHB": 1790,
@@ -528,7 +529,7 @@ export const products: TourismProduct[] = [
       "Observation and feeding by guides",
       "Local interpretation"
     ],
-    "images": [],
+    "images": productImages("phuket-elephant-sanctuary"),
     "durationMinutes": 240,
     "priceTHB": 1890,
     "childPriceTHB": 1490,
@@ -586,7 +587,7 @@ export const products: TourismProduct[] = [
       "Flexible itinerary",
       "Swimming and snorkelling stops"
     ],
-    "images": [],
+    "images": productImages("phuket-private-yacht-charter"),
     "durationMinutes": 480,
     "priceTHB": 6500,
     "supplierCostTHB": 5200,
@@ -640,7 +641,7 @@ export const products: TourismProduct[] = [
       "Longtail boat experience",
       "Snorkelling and beach time"
     ],
-    "images": [],
+    "images": productImages("krabi-4-islands-tour"),
     "durationMinutes": 480,
     "priceTHB": 1290,
     "childPriceTHB": 1090,
@@ -699,7 +700,7 @@ export const products: TourismProduct[] = [
       "Family-friendly",
       "Easy day trip from the town centre"
     ],
-    "images": [],
+    "images": productImages("hua-hin-water-park-tickets"),
     "durationMinutes": 360,
     "priceTHB": 890,
     "childPriceTHB": 690,

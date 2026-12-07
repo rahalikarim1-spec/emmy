@@ -1,10 +1,10 @@
-// UI/UX V2 audit: (1) no legacy pill/gradient/glow buttons, labels never wrap, touch targets; (2) no generated imagery / broken image requests.
+// UI/UX V2 audit: (1) no legacy pill/gradient/glow buttons, labels never wrap, touch targets; (2) only brand/hero/registered media imagery (no SVG scenes) and no broken image requests.
 // Run: BASE=http://localhost:3102 node e2e/v2-audit.cjs   (needs `playwright` resolvable)
 const { chromium } = require("playwright");
 const BASE = process.env.BASE || "http://localhost:3102";
 const widths = [296, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
 const pages = ["/", "/destinations", "/bangkok", "/bangkok/dinner-cruises", "/categories", "/categories/dinner-cruises", "/experiences", "/experiences?destination=phuket", "/experiences/bangkok-dinner-cruise", "/experiences/phi-phi-island-tour", "/travel-guide", "/about", "/contact", "/faq", "/booking?product=bangkok-dinner-cruise&date=2027-01-15&adults=2&children=0", "/favorites", "/my-bookings", "/this-page-does-not-exist"];
-const allowedImg = [/^\/images\/brand\//, /^\/images\/hero\//, /^\/_next\/image\?url=%2Fimages%2Fhero%2F/];
+const allowedImg = [/^\/images\/brand\//, /^\/images\/hero\//, /^\/images\/media\//, /^\/_next\/image\?url=%2Fimages%2F(hero|media|brand)%2F/];
 (async () => {
   const b = await chromium.launch(); const issues = []; const imgIssues = []; let buttons = 0, imgs = 0;
   for (const w of widths) {
@@ -16,7 +16,7 @@ const allowedImg = [/^\/images\/brand\//, /^\/images\/hero\//, /^\/_next\/image\
       await p.goto(BASE + path, { waitUntil: "networkidle" });
       const r = await p.evaluate(({ touch, allowedImg }) => {
         const out = { btn: [], img: [], n: 0 };
-        const circ = (e, rect) => Math.abs(rect.width - rect.height) < 1.5 && /favorites|contact options|contact panel/i.test(e.getAttribute("aria-label") || "");
+        const circ = (e, rect) => Math.abs(rect.width - rect.height) < 1.5 && /favorites|contact options|contact panel|previous photo|next photo/i.test(e.getAttribute("aria-label") || "");
         for (const e of document.querySelectorAll("a, button, [role=button], input[type=submit]")) {
           const cs = getComputedStyle(e); const rect = e.getBoundingClientRect();
           if (cs.display === "none" || cs.visibility === "hidden" || rect.width === 0 || e.closest("[aria-hidden=true]")) continue;
@@ -43,6 +43,6 @@ const allowedImg = [/^\/images\/brand\//, /^\/images\/hero\//, /^\/_next\/image\
   const uniq = (a) => [...new Set(a.map((x) => x.replace(/^\d+ /, "")))];
   console.log(`audited ${buttons} button-like elements across ${widths.length} widths x ${pages.length} pages`);
   console.log(issues.length ? "BUTTON ISSUES:\n" + uniq(issues).join("\n") : "PASS buttons: no pills (>12px radius), gradients or glow shadows; no overly tall/wrapping labels");
-  console.log(imgIssues.length ? "IMAGE ISSUES:\n" + uniq(imgIssues).join("\n") : "PASS images: only brand + hero imagery, no broken image requests, no placeholder/background images");
+  console.log(imgIssues.length ? "IMAGE ISSUES:\n" + uniq(imgIssues).join("\n") : "PASS images: only brand, hero and registered /images/media imagery, no broken image requests, no placeholder/background images");
   process.exitCode = issues.length || imgIssues.length ? 1 : 0;
 })();

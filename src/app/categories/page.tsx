@@ -14,7 +14,7 @@ export default async function CategoriesPage() {
   return (
     <>
       <PageHero crumbs={[{ name: "Categories", path: "/categories" }]} title="Experiences by Category" intro="Only categories with available experiences are shown." />
-      <section className="container-x section"><ul className="grid grid-cols-2 gap-3 md:grid-cols-4">{categories.map((c) => <li key={c.id}><CategoryCard category={c} /></li>)}</ul></section>
+      <section className="container-x section"><ul className="grid grid-cols-2 gap-3 md:grid-cols-4">{categories.map((c) => <li key={c.id} className="h-full"><CategoryCard category={c} /></li>)}</ul></section>
     </>
   );
 }
