@@ -1,10 +1,10 @@
 import { Breadcrumbs } from "./Breadcrumbs";
-import { SceneImage } from "./SceneImage";
+import { Photo } from "./Photo";
 
 export function PageHero({ crumbs, title, intro, image, eyebrow }: { crumbs: { name: string; path: string }[]; title: string; intro?: string; image?: string; eyebrow?: string }) {
   return (
     <section className="relative isolate overflow-hidden bg-primary-dark text-white">
-      {image && <><SceneImage src={image} alt="" priority sizes="100vw" className="opacity-60" /><div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/70 to-primary-dark/20" /></>}
+      {image && <><Photo src={image} alt="" priority sizes="100vw" className="opacity-60" /><div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/70 to-primary-dark/20" /></>}
       <div className="container-x relative py-8 sm:py-12">
         <Breadcrumbs items={crumbs} tone="light" />
         {eyebrow && <p className="eyebrow mt-5 !text-gold-light">{eyebrow}</p>}

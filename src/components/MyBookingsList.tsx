@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { useDemoBookings } from "@/lib/demo-bookings";
 import { formatDate } from "@/lib/format";
+import { Button } from "./ui/Button";
 
 export function MyBookingsList() {
   const list = useDemoBookings();
   if (!list.length) return (
-    <div className="card mx-auto max-w-lg p-10 text-center"><h2 className="!text-2xl">No bookings yet</h2><p className="mt-2 text-muted">Demo checkouts and inquiries you submit on this device appear here.</p><Link href="/experiences" className="btn btn-gold mt-5">Explore experiences</Link></div>
+    <div className="card mx-auto max-w-lg p-10 text-center"><h2 className="!text-2xl">No bookings yet</h2><p className="mt-2 text-muted">Demo checkouts and inquiries you submit on this device appear here.</p><Button href="/experiences" variant="primary" arrow className="mt-5">Explore experiences</Button></div>
   );
   return (
     <ul className="space-y-3">{list.map((b) => (
@@ -14,7 +15,7 @@ export function MyBookingsList() {
         <div><p className="font-semibold"><Link className="hover:text-primary" href={`/experiences/${b.productSlug}`}>{b.productName}</Link></p>
           <p className="text-sm text-muted">{b.date ? formatDate(b.date) : "Date TBC"} · {b.adults} adult(s){b.children ? `, ${b.children} child(ren)` : ""} · THB {b.totalTHB.toLocaleString("en-US")}</p>
           <p className="text-xs text-muted">Ref {b.reference}</p></div>
-        <span className="rounded-full bg-hairline px-3 py-1 text-xs font-semibold">{b.kind === "inquiry" ? "Inquiry (demo)" : "Demo checkout, unpaid"}</span>
+        <span className="rounded-md bg-hairline px-2.5 py-1 text-xs font-medium">{b.kind === "inquiry" ? "Inquiry (demo)" : "Demo checkout, unpaid"}</span>
       </li>))}</ul>
   );
 }

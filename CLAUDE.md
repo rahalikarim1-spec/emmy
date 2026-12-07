@@ -26,6 +26,9 @@ Tourism booking prototype (Phase 1) for the Get & Go brand (domain pending). Nex
 10. Report test results honestly. Don't claim untested behaviour passes.
 
 11. **Header/logo must stay size-stable on scroll** (see DESIGN_SYSTEM.md). Verify with `node e2e/header.cjs`.
+12. **All buttons come from `src/components/ui/Button.tsx`** (violet = discovery, gold = booking; hero primary CTA is gold). No `.btn*` CSS, no `rounded-full` CTAs, no gradients/glow. Product cards have one action: "View experience".
+13. **No generated/placeholder imagery.** Only the hero photo, brand assets and UI icons. Empty slots use `Photo` + `bg-surface-muted`. Never add stock/AI images.
+
 
 ## Commands
 ```bash
@@ -35,6 +38,8 @@ npm run typecheck
 npm run gen:images     # regenerate SVG scene placeholders
 python3 scripts/prep-logo.py   # regenerate brand logo assets from public/images/brand/getngo-logo-source.png
 npm run gen:manifest   # regenerate docs/IMAGE_MANIFEST.md from src/data/image-manifest.ts
+npm run validate:images  # image references resolve; no generated scenes
+node e2e/v2-audit.cjs   # no legacy pill/gradient/glow buttons; only brand+hero imagery; no broken image requests
 npm run audit:seo      # BASE=http://localhost:3102 (server without admin flags)
 ```
 E2E (Playwright is preinstalled globally; use `NODE_PATH=$(npm root -g)`): see `docs/QA_REPORT.md` for the exact server matrix (ports 3100 owner-admin, 3101 sales-admin, 3102 plain).

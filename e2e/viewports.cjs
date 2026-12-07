@@ -30,9 +30,9 @@ const inter = (a, b) => a && b && a.left < b.right && a.right > b.left && a.top 
         }
         const fab = document.querySelector('button[aria-controls="contact-panel"]');
         const bn = document.querySelector('nav[aria-label="Mobile navigation"]');
-        const bar = [...document.querySelectorAll("div.fixed")].find((d) => d.textContent.includes("Check Availability") && d.className.includes("md:hidden"));
+        const bar = [...document.querySelectorAll("div.fixed")].find((d) => d.textContent.includes("Check availability") && d.className.includes("md:hidden"));
         out.fab = rect(fab); out.bn = bn && vis(bn) ? rect(bn) : null; out.bar = bar && vis(bar) ? rect(bar) : null;
-        const cta = bar && [...bar.querySelectorAll("a")].find((a) => /Check Availability/.test(a.textContent));
+        const cta = bar && [...bar.querySelectorAll("a")].find((a) => /Check availability/.test(a.textContent));
         out.barCta = cta ? rect(cta) : null;
         const hdr = document.querySelector("header");
         window.scrollTo(0, 600);

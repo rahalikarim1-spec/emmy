@@ -33,7 +33,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt, image: absoluteUrl(a.image), datePublished: a.publishedAt, author: { "@type": "Organization", name: site.name }, publisher: { "@type": "Organization", name: site.name }, mainEntityOfPage: absoluteUrl(`/travel-guide/${a.slug}`) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt, ...(a.image ? { image: absoluteUrl(a.image) } : {}), datePublished: a.publishedAt, author: { "@type": "Organization", name: site.name }, publisher: { "@type": "Organization", name: site.name }, mainEntityOfPage: absoluteUrl(`/travel-guide/${a.slug}`) }} />
       <PageHero crumbs={[{ name: "Travel Guide", path: "/travel-guide" }, { name: a.title, path: `/travel-guide/${a.slug}` }]} title={a.title} intro={`${a.excerpt}`} image={a.image} eyebrow={`${formatDate(a.publishedAt)} · ${a.readMinutes} min read`} />
       <div className="container-x section grid gap-10 lg:grid-cols-[2fr_1fr]">
         <article className="prose-article max-w-2xl">

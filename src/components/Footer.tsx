@@ -23,7 +23,7 @@ export async function Footer() {
           <nav aria-label="Destinations"><h2 className={h}>Destinations</h2><ul className={col}>{destinations.map((d) => <li key={d.id}><Link className={a} href={`/${d.slug}`}>{d.name}</Link></li>)}</ul></nav>
           <nav aria-label="Categories"><h2 className={h}>Categories</h2><ul className={col}>{categories.map((c) => <li key={c.id}><Link className={a} href={`/categories/${c.slug}`}>{c.name}</Link></li>)}</ul></nav>
           <nav aria-label="Company"><h2 className={h}>Company</h2><ul className={col}>
-            {[["Travel Guide", "/travel-guide"], ["About Us", "/about"], ["Contact", "/contact"], ["FAQs", "/faq"], ["Booking Help", "/faq#booking-help"]].map(([l, p]) => <li key={p}><Link className={a} href={p}>{l}</Link></li>)}
+            {[["Travel guide", "/travel-guide"], ["About us", "/about"], ["Contact", "/contact"], ["FAQs", "/faq"], ["Booking help", "/faq#booking-help"]].map(([l, p]) => <li key={p}><Link className={a} href={p}>{l}</Link></li>)}
           </ul></nav>
           <nav aria-label="Legal"><h2 className={h}>Legal</h2><ul className={col}>
             {[["Terms and Conditions", "/terms-and-conditions"], ["Privacy Policy", "/privacy-policy"], ["Cancellation and Refund Policy", "/refund-policy"], ["Affiliate Disclosure", "/affiliate-disclosure"]].map(([l, p]) => <li key={p}><Link className={a} href={p}>{l}</Link></li>)}

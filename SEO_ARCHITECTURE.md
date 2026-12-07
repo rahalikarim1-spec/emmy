@@ -36,3 +36,6 @@ Staging default: all noindex + `Disallow: /`. Launch: set `ALLOW_INDEXING=true` 
 
 ## Brand migration note
 Brand changed from Sawasdee Thai Trip to Get & Go: only title suffixes, Organization/WebSite JSON-LD name, `og:site_name`, icons and manifest changed. URLs, slugs, keyword mapping and canonical product routes are unchanged. The site is noindex and the final domain is unconfirmed, so no redirects exist. If the old domain was ever indexed: plan 301 redirects page-to-page, add the new property in Search Console, update canonicals and sitemap, then use Change of Address. Do not activate before confirmation.
+
+## Image handling in metadata (UI/UX V2)
+Generated scene images are gone. Pages with no authentic photograph use the Get & Go brand image (`/images/brand/getngo-social.png`, 1200×630) as the default Open Graph/Twitter fallback; it is a brand card, not a product photo. Product `Product` JSON-LD and Article JSON-LD omit `image` when none exists; the Organization logo stays `/images/brand/getngo-icon.png`. Limitation: without real photos, pages are ineligible for image-based rich results; no placeholder image data is injected. Demo product pages remain noindex and outside the sitemap. URLs, slugs, canonicals, titles and keyword mapping are unchanged.

@@ -5,15 +5,16 @@ import { CalendarDays, ExternalLink, Info, Minus, Plus } from "lucide-react";
 import type { PublicProduct } from "@/lib/types";
 import { site, whatsappLink } from "@/lib/site";
 import { useCurrency } from "./CurrencyProvider";
+import { Button } from "./ui/Button";
 
 function Stepper({ label, sub, value, min, max, onChange }: { label: string; sub?: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
   return (
     <div className="flex items-center justify-between gap-3">
       <div><p className="text-sm font-semibold">{label}</p>{sub && <p className="text-xs text-muted">{sub}</p>}</div>
       <div className="flex items-center gap-2">
-        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={`Decrease ${label}`} className="grid h-11 w-11 place-items-center rounded-full border border-hairline hover:bg-canvas disabled:opacity-40"><Minus className="h-4 w-4" /></button>
+        <Button variant="secondary" size="icon" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={`Decrease ${label}`}><Minus className="h-4 w-4" aria-hidden /></Button>
         <output aria-live="polite" className="w-6 text-center font-semibold">{value}</output>
-        <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={`Increase ${label}`} className="grid h-11 w-11 place-items-center rounded-full border border-hairline hover:bg-canvas disabled:opacity-40"><Plus className="h-4 w-4" /></button>
+        <Button variant="secondary" size="icon" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={`Increase ${label}`}><Plus className="h-4 w-4" aria-hidden /></Button>
       </div>
     </div>
   );
@@ -35,13 +36,13 @@ export function BookingPanel({ product }: { product: PublicProduct }) {
 
   let cta: React.ReactNode;
   if (product.bookingMode === "direct") {
-    cta = <Link href={`/booking?${q}&mode=direct`} aria-disabled={!ready} onClick={(e) => { if (!ready) e.preventDefault(); }} className="btn btn-gold w-full">Continue to demo checkout</Link>;
+    cta = <Button href={`/booking?${q}&mode=direct`} variant="booking" size="lg" fullWidth aria-disabled={!ready} arrow>Continue to demo checkout</Button>;
   } else if (product.bookingMode === "on-request") {
-    cta = <Link href={`/booking?${q}&mode=inquiry`} aria-disabled={!ready} onClick={(e) => { if (!ready) e.preventDefault(); }} className="btn btn-gold w-full">Send booking inquiry</Link>;
+    cta = <Button href={`/booking?${q}&mode=inquiry`} variant="booking" size="lg" fullWidth aria-disabled={!ready} arrow>Send booking inquiry</Button>;
   } else if (product.affiliateUrl) {
-    cta = <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" className="btn btn-gold w-full">Continue to partner site <ExternalLink className="h-4 w-4" aria-hidden /></a>;
+    cta = <Button href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" variant="booking" size="lg" fullWidth trailingIcon={<ExternalLink className="h-4 w-4" aria-hidden />}>Continue to partner site</Button>;
   } else {
-    cta = <button type="button" disabled className="btn btn-gold w-full">Partner link not configured (demo)</button>;
+    cta = <Button variant="booking" size="lg" fullWidth disabled>Partner link not configured (demo)</Button>;
   }
   const modeNote = {
     direct: "Demo checkout: no payment is taken and no booking is created with a supplier.",
@@ -59,7 +60,7 @@ export function BookingPanel({ product }: { product: PublicProduct }) {
         <Stepper label="Adults" value={adults} min={1} max={20} onChange={setAdults} />
         {hasChild && <Stepper label="Children" sub={`THB ${product.childPriceTHB!.toLocaleString("en-US")} each (demo)`} value={children} min={0} max={20} onChange={setChildren} />}
       </div>
-      {date && <p className="mt-4 flex gap-2 rounded-xl bg-canvas p-3 text-xs text-muted"><Info className="h-4 w-4 shrink-0 text-primary" aria-hidden />Demo availability: no live supplier inventory is connected. Our team confirms dates before any booking.</p>}
+      {date && <p className="mt-4 flex gap-2 rounded-lg bg-canvas p-3 text-xs text-muted"><Info className="h-4 w-4 shrink-0 text-primary" aria-hidden />Demo availability: no live supplier inventory is connected. Our team confirms dates before any booking.</p>}
       <dl className="mt-4 space-y-1 border-t border-hairline pt-4 text-sm">
         <div className="flex justify-between"><dt className="text-muted">{adults} × adult</dt><dd>THB {(adults * product.priceTHB).toLocaleString("en-US")}</dd></div>
         {hasChild && children > 0 && <div className="flex justify-between"><dt className="text-muted">{children} × child</dt><dd>THB {(children * product.childPriceTHB!).toLocaleString("en-US")}</dd></div>}
@@ -71,8 +72,8 @@ export function BookingPanel({ product }: { product: PublicProduct }) {
       <div className="mt-4 border-t border-hairline pt-4 text-sm">
         <p className="font-semibold">Questions first?</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          {wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-outline !min-h-11 !px-4 !text-sm">WhatsApp us</a> : null}
-          <Link href={`/contact?product=${encodeURIComponent(product.name)}`} className="btn btn-outline !min-h-11 !px-4 !text-sm">Contact form</Link>
+          {wa ? <Button href={wa} target="_blank" rel="noopener noreferrer" variant="outline" size="sm">WhatsApp us</Button> : null}
+          <Button href={`/contact?product=${encodeURIComponent(product.name)}`} variant="outline" size="sm">Contact form</Button>
         </div>
       </div>
     </section>

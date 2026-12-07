@@ -4,8 +4,7 @@ import type { Article } from "@/lib/types";
 export const articles: Article[] = [
   {
     id: "a1", slug: "best-things-to-do-in-bangkok", title: "Best Things to Do in Bangkok",
-    excerpt: "From river sunsets to sky-high viewpoints and hands-on cooking, here is how to shape a first Bangkok itinerary.",
-    image: "/images/scenes/guide-city.svg", readMinutes: 6, publishedAt: "2026-11-01",
+    excerpt: "From river sunsets to sky-high viewpoints and hands-on cooking, here is how to shape a first Bangkok itinerary.", readMinutes: 6, publishedAt: "2026-11-01",
     destinationIds: ["bangkok"], categoryIds: ["dinner-cruises", "attractions", "food-and-dining"], productIds: ["p1", "p3", "p5", "p4"],
     sections: [
       { heading: "Start with the river", body: [
@@ -26,8 +25,7 @@ export const articles: Article[] = [
   },
   {
     id: "a2", slug: "how-to-choose-a-bangkok-dinner-cruise", title: "How to Choose a Bangkok Dinner Cruise",
-    excerpt: "Buffet or set menu, big boat or small? Five questions to ask before you book a Chao Phraya dinner cruise.",
-    image: "/images/scenes/cruise.svg", readMinutes: 5, publishedAt: "2026-11-05",
+    excerpt: "Buffet or set menu, big boat or small? Five questions to ask before you book a Chao Phraya dinner cruise.", readMinutes: 5, publishedAt: "2026-11-05",
     destinationIds: ["bangkok"], categoryIds: ["dinner-cruises"], productIds: ["p1", "p2"],
     sections: [
       { heading: "1. Decide on the atmosphere", body: ["Larger cruisers often offer a buffet and entertainment. Smaller boats tend to feel quieter and more intimate. Neither is better; it depends on your group."]},
@@ -40,8 +38,7 @@ export const articles: Article[] = [
   },
   {
     id: "a3", slug: "phuket-vs-krabi", title: "Phuket vs Krabi: Which Destination Should You Visit?",
-    excerpt: "Both sit on the Andaman Sea. Here is how they differ for beaches, island tours, nightlife and pace.",
-    image: "/images/scenes/guide-island.svg", readMinutes: 7, publishedAt: "2026-11-10",
+    excerpt: "Both sit on the Andaman Sea. Here is how they differ for beaches, island tours, nightlife and pace.", readMinutes: 7, publishedAt: "2026-11-10",
     destinationIds: ["phuket", "krabi"], categoryIds: ["island-tours", "private-tours"], productIds: ["p9", "p12", "p11", "p10"],
     sections: [
       { heading: "Choose Phuket if you want choice", body: ["Phuket has the widest range of hotels, restaurants and tours, from Phi Phi day trips to private yachts. It suits travellers who want options and an active evening scene."]},
@@ -52,8 +49,7 @@ export const articles: Article[] = [
   },
   {
     id: "a4", slug: "best-island-tours-in-thailand", title: "Best Island Tours in Thailand",
-    excerpt: "A practical overview of the most popular island day trips, from Pattaya to Phuket and Krabi.",
-    image: "/images/scenes/guide-island.svg", readMinutes: 6, publishedAt: "2026-11-15",
+    excerpt: "A practical overview of the most popular island day trips, from Pattaya to Phuket and Krabi.", readMinutes: 6, publishedAt: "2026-11-15",
     destinationIds: ["pattaya", "phuket", "krabi"], categoryIds: ["island-tours"], productIds: ["p8", "p9", "p12"],
     sections: [
       { heading: "From Pattaya: Coral Island", body: ["The closest option to Bangkok, ideal when you want a simple beach day."]},
@@ -65,8 +61,7 @@ export const articles: Article[] = [
   },
   {
     id: "a5", slug: "how-to-plan-your-first-thailand-trip", title: "How to Plan Your First Thailand Trip",
-    excerpt: "A simple framework for choosing destinations, timing your trip and mixing culture with beach days.",
-    image: "/images/scenes/guide.svg", readMinutes: 8, publishedAt: "2026-11-20",
+    excerpt: "A simple framework for choosing destinations, timing your trip and mixing culture with beach days.", readMinutes: 8, publishedAt: "2026-11-20",
     destinationIds: ["bangkok", "phuket", "krabi", "hua-hin", "pattaya"], categoryIds: ["attractions", "island-tours", "food-and-dining"], productIds: ["p1", "p9", "p5"],
     sections: [
       { heading: "Pick a base for city culture", body: ["Most first trips start in Bangkok for temples, food and the river. Allow three to four nights."]},
@@ -78,8 +73,7 @@ export const articles: Article[] = [
   },
   {
     id: "a6", slug: "family-friendly-activities-in-bangkok", title: "Family-Friendly Activities in Bangkok",
-    excerpt: "Child-friendly ideas for Bangkok: animal parks, river cruises, cooking classes and viewpoints.",
-    image: "/images/scenes/guide-culture.svg", readMinutes: 5, publishedAt: "2026-11-25",
+    excerpt: "Child-friendly ideas for Bangkok: animal parks, river cruises, cooking classes and viewpoints.", readMinutes: 5, publishedAt: "2026-11-25",
     destinationIds: ["bangkok"], categoryIds: ["attractions", "dinner-cruises", "tours-activities"], productIds: ["p4", "p2", "p3"],
     sections: [
       { heading: "Plan around heat and naps", body: ["Schedule outdoor activities for the morning and keep indoor or evening plans for the rest of the day."]},

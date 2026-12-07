@@ -1,11 +1,11 @@
 import { imageManifest, licence } from "../src/data/image-manifest.ts";
 import { writeFileSync } from "node:fs";
-const rows = imageManifest.map((i) => `| \`${i.id}\` | ${i.width}×${i.height} | \`${i.placeholder}\` | \`${i.targetFile}\` | ${i.usage} | ${i.alt} | ${i.notes || "-"} |`);
+const rows = imageManifest.map((i) => `| \`${i.id}\` | ${i.width}×${i.height} | \`${i.targetFile}\` | ${i.usage} | ${i.alt} | ${i.notes || "-"} |`);
 writeFileSync("docs/IMAGE_MANIFEST.md", `# Image manifest (production photography)
 
 Generated from \`src/data/image-manifest.ts\` by \`npm run gen:manifest\`. Do not edit by hand.
 
-All images in the repository today are **generated SVG placeholders**, not photographs. No photo has been sourced.
+The generated SVG scene placeholders were **removed in UI/UX V2** (recoverable from Git history before `feature/getngo-uiux-v2`). Image slots now render empty neutral containers (`bg-surface-muted`, aspect ratio preserved) until authentic supplier photographs are added. The only imagery on the site is the AI-generated promotional hero visual (NOT an authenticated supplier photograph) and the Get & Go brand assets.
 
 **Licence status for every entry:** ${licence}
 
@@ -29,8 +29,8 @@ Approved logo artwork supplied by the owner (concept image; provenance/licence t
 - Alt text below is a draft: describe what is actually in the final photo.
 - To swap: add file under \`/public/images/photos/\`, update the data file paths, serve via \`next/image\` (raster files are optimised automatically).
 
-| ID | Size | Placeholder now | Target file | Usage | Draft alt text | Notes |
-|---|---|---|---|---|---|---|
+| ID | Size | Target file | Usage | Draft alt text | Notes |
+|---|---|---|---|---|---|
 ${rows.join("\n")}
 `);
 console.log("wrote docs/IMAGE_MANIFEST.md");

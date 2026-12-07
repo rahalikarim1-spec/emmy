@@ -13,7 +13,9 @@ interface MetaInput {
 
 export function buildMetadata({ title, description, path, image, noindex, type = "website" }: MetaInput): Metadata {
   const index = site.allowIndexing && !noindex;
+  // Pages without an authentic photograph fall back to the Get & Go brand image (not a product photo).
   const img = absoluteUrl(image ?? "/images/brand/getngo-social.png");
+  const imgSize = image ? { width: 1200, height: 800 } : { width: 1200, height: 630 };
   const suffix = ` | ${site.name}`;
   const full = title.includes(site.name) || title.length + suffix.length > 60 ? title : title + suffix;
   return {
@@ -21,7 +23,7 @@ export function buildMetadata({ title, description, path, image, noindex, type =
     description,
     alternates: { canonical: absoluteUrl(path) },
     robots: index ? { index: true, follow: true } : { index: false, follow: false },
-    openGraph: { title, description, url: absoluteUrl(path), siteName: site.name, type, images: [{ url: img, width: 1200, height: 800 }], locale: "en_US" },
+    openGraph: { title, description, url: absoluteUrl(path), siteName: site.name, type, images: [{ url: img, ...imgSize }], locale: "en_US" },
     twitter: { card: "summary_large_image", title, description, images: [img] },
   };
 }

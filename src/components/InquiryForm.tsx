@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { addDemoBooking } from "@/lib/demo-bookings";
+import { Button } from "./ui/Button";
 
 interface Props {
   mode: "contact" | "inquiry" | "demo-checkout";
@@ -47,9 +48,9 @@ export function InquiryForm({ mode, productName, productSlug = "", date = "", ad
       <label className="block text-sm font-semibold">Email<input name="email" type="email" required autoComplete="email" className="input mt-1 font-normal" /></label>
       <label className="block text-sm font-semibold">{mode === "contact" ? "How can we help?" : "Notes (optional)"}
         <textarea name="message" rows={4} required={mode === "contact"} defaultValue={mode === "contact" && productName ? `Hello Get & Go, I am interested in the ${productName}. Could you please provide more information?` : ""} className="input mt-1 font-normal" /></label>
-      {mode === "demo-checkout" && <p className="rounded-xl bg-canvas p-3 text-xs text-muted">Payment step intentionally omitted: live payments are not enabled. No card details are collected.</p>}
+      {mode === "demo-checkout" && <p className="rounded-lg bg-canvas p-3 text-xs text-muted">Payment step intentionally omitted: live payments are not enabled. No card details are collected.</p>}
       {state === "error" && <p role="alert" className="text-sm text-red-700">{err}</p>}
-      <button type="submit" disabled={state === "sending"} className="btn btn-gold w-full">{state === "sending" ? "Sending…" : mode === "demo-checkout" ? "Complete demo checkout" : mode === "inquiry" ? "Send booking inquiry" : "Send message"}</button>
+      <Button type="submit" variant="booking" size="lg" fullWidth loading={state === "sending"}>{state === "sending" ? "Sending…" : mode === "demo-checkout" ? "Complete demo checkout" : mode === "inquiry" ? "Send booking inquiry" : "Send message"}</Button>
     </form>
   );
 }

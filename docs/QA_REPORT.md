@@ -74,3 +74,12 @@ Header/logo geometry: header 64px (<1024) / 80px (≥1024); logo 151×32 (wordma
 - `e2e/header.cjs`: ALL PASS at 296/360/390/430/768/1024/1280/1440/1920 (no overlap/overflow, constant size under repeated scrolling, CLS<0.03, logo never a shift source).
 - Journeys 12/12, admin 10/10, viewports clean (only the pre-existing search `<select>` 32px targets), SEO crawl 0 FAIL, `tsc` clean.
 - Also fixed a pre-existing footer defect: the column headings (h2) rendered at 40px Playfair because the unlayered global `h2` rule beat the Tailwind utilities; now forced with `!` modifiers.
+
+## UI/UX V2 (flat button system + imagery cleanup), 2026-12-07
+Branch `feature/getngo-uiux-v2` from `c7675ee`. Production build, `ALLOW_INDEXING=false`, servers 3100/3101/3102.
+- `tsc --noEmit` clean; production build OK. Lint: not run (no ESLint in the project).
+- `e2e/journeys.cjs` 12/12 (expectations updated for sentence-case/CTA changes: "Search experiences", product-card link "View experience: …", "Contact form"). `e2e/admin.cjs` 10/10 (image fields stay optional; supplier-cost leak scan clean). `e2e/header.cjs` ALL PASS at 296–1920px. `e2e/viewports.cjs`: no overflow/console errors/fixed-element overlap; only known <44px targets are the three search-panel selects (pre-existing).
+- `scripts/seo-audit.mjs` 0 FAIL (58 pages). `scripts/validate-images.mjs` PASS. New `e2e/v2-audit.cjs`: 2,366 button-like elements (9 widths × 18 pages) with no pill/gradient/glow styling, and only brand + hero images with zero broken image requests.
+- Fixes found while testing: `viewports.cjs` was matching the old "Check Availability" casing; the FAB overlapped the sticky bar when its price wrapped (bar no longer reserves space; FAB offset raised to 6.5rem above the bar); a stray 404 scene reference on three listing pages (hero image props removed).
+- Before/after screenshots: `docs/v2-screenshots/before` (c7675ee) and `/after`.
+- Caveat: the v2-audit detectors were not run against the old build as a positive control.

@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { InquiryForm } from "@/components/InquiryForm";
+import { Button } from "@/components/ui/Button";
 
 export const metadata = buildMetadata({ title: "Booking (Demo)", description: "Demo booking flow. No payments are processed.", path: "/booking", noindex: true });
 type SP = Promise<Record<string, string | undefined>>;
@@ -11,7 +12,7 @@ type SP = Promise<Record<string, string | undefined>>;
 export default async function BookingPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const p = sp.product ? await catalog.getProductBySlug(sp.product) : undefined;
-  if (!p) return (<><PageHero crumbs={[{ name: "Booking", path: "/booking" }]} title="Booking" /><div className="container-x section text-center"><p>Choose an experience first.</p><Link href="/experiences" className="btn btn-gold mt-4">Browse experiences</Link></div></>);
+  if (!p) return (<><PageHero crumbs={[{ name: "Booking", path: "/booking" }]} title="Booking" /><div className="container-x section text-center"><p>Choose an experience first.</p><Button href="/experiences" variant="primary" arrow className="mt-4">Browse experiences</Button></div></>);
   const adults = Math.max(1, Math.min(20, Number(sp.adults) || 1));
   const children = p.childPriceTHB !== undefined ? Math.max(0, Math.min(20, Number(sp.children) || 0)) : 0;
   const total = adults * p.priceTHB + children * (p.childPriceTHB ?? 0);

@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarCheck, ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { CurrencySelect } from "./CurrencyProvider";
+import { Button } from "./ui/Button";
 
 interface Props {
   destinations: { name: string; slug: string }[];
@@ -35,33 +36,33 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
           <div className="group relative">
             <Link href="/destinations" className={`${linkCls} inline-flex items-center gap-1`}>Destinations <ChevronDown className="h-4 w-4" aria-hidden /></Link>
             <div className="invisible absolute left-0 top-full z-50 w-56 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-xl bg-white p-2 text-ink shadow-xl">
+              <ul className="rounded-lg bg-white p-2 text-ink shadow-lg">
                 {destinations.map((d) => <li key={d.slug}><Link href={`/${d.slug}`} className="block rounded-lg px-3 py-2 text-sm hover:bg-canvas hover:text-primary">{d.name}</Link></li>)}
                 <li><Link href="/destinations" className="mt-1 block border-t border-hairline px-3 py-2 text-sm font-semibold text-primary">All destinations</Link></li>
               </ul>
             </div>
           </div>
           {primary.map((i) => <Link key={i.href} href={i.href} className={linkCls}>{i.label}</Link>)}
-          <Link href="/travel-guide" className={linkCls}>Travel Guide</Link>
+          <Link href="/travel-guide" className={linkCls}>Travel guide</Link>
           <Link href="/contact" className={linkCls}>Contact</Link>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           <div className="hidden text-white xl:block"><CurrencySelect /></div>
-          <Link href="/experiences#search" aria-label="Search experiences" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"><Search className="h-5 w-5" /></Link>
-          <Link href="/my-bookings" className="hidden whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-white/90 hover:text-gold-light 2xl:block">My Bookings</Link>
-          <Link href="/experiences" className="btn btn-gold !min-h-11 shrink-0 whitespace-nowrap !px-4 !py-2 !text-sm max-sm:hidden"><CalendarCheck className="h-4 w-4" aria-hidden />Book Now</Link>
-          <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10 xl:hidden"><Menu className="h-6 w-6" /></button>
+          <Button href="/experiences#search" variant="icon" onDark aria-label="Search experiences"><Search className="h-5 w-5" aria-hidden /></Button>
+          <Link href="/my-bookings" className="hidden whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-white/90 hover:text-gold-light 2xl:block">My bookings</Link>
+          <Button href="/experiences" variant="booking" size="sm" className="shrink-0 max-sm:hidden">Book now</Button>
+          <Button variant="icon" onDark onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" className="xl:hidden"><Menu className="h-6 w-6" aria-hidden /></Button>
         </div>
       </div>
 
       {open && (
         <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu" id="mobile-menu">
           <div aria-hidden="true" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col overflow-y-auto bg-white text-ink shadow-2xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+          <div className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col overflow-y-auto bg-white text-ink shadow-xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
             <div className="flex items-center justify-between border-b border-hairline bg-primary-dark px-4 py-3">
               <Logo variant="drawer" className="h-10 w-[166px]" />
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full text-white hover:bg-white/10"><X className="h-6 w-6" /></button>
+              <Button variant="icon" onDark onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-6 w-6" aria-hidden /></Button>
             </div>
             <nav aria-label="Mobile" className="flex-1 p-3 text-base">
               {[
@@ -80,13 +81,13 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
                   )}
                 </div>
               ))}
-              {[["Travel Guide", "/travel-guide"], ["Contact", "/contact"], ["My Bookings", "/my-bookings"], ["Favorites", "/favorites"], ["FAQs", "/faq"]].map(([l, h]) => (
+              {[["Travel guide", "/travel-guide"], ["Contact", "/contact"], ["My bookings", "/my-bookings"], ["Favorites", "/favorites"], ["FAQs", "/faq"]].map(([l, h]) => (
                 <Link key={h} href={h} className="flex min-h-12 items-center border-b border-hairline px-2 font-semibold">{l}</Link>
               ))}
             </nav>
             <div className="space-y-3 p-4">
               <CurrencySelect className="text-ink" />
-              <Link href="/experiences" className="btn btn-gold w-full">Book Now</Link>
+              <Button href="/experiences" variant="booking" fullWidth>Book now</Button>
             </div>
           </div>
         </div>

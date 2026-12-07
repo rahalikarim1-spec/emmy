@@ -58,7 +58,7 @@ export async function saveProductAction(formData: FormData) {
   if (affiliateUrl && !/^https:\/\/[^\s]+$/.test(affiliateUrl)) fail(id, "Affiliate URL must start with https://");
 
   const images = canContent ? lines(formData.get("images")) : base?.images ?? [];
-  if (!images.length) fail(id, "Add at least one image reference.");
+  // Images are optional: empty until authentic supplier photographs are supplied.
   if (images.some((i) => !/^(\/[^\s]+|https:\/\/[^\s]+)$/.test(i))) fail(id, "Image references must be /local/paths or https:// URLs.");
 
   const status = (canProducts ? String(formData.get("status")) : base!.status) as TourismProduct["status"];

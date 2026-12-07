@@ -12,7 +12,10 @@ export interface TourismProduct {
   description: string;
   shortDescription: string;
   highlights: string[];
+  /** Authentic supplier photographs only (paths under /images/photos or https URLs). Empty until supplied; no generated art. */
   images: string[];
+  /** Future: per-asset alt text, source, usage permission and licence status (not yet used by the UI). */
+  media?: MediaAsset[];
   durationMinutes?: number;
   priceTHB: number;
   /** Adult price is `priceTHB`. Present only where child pricing applies. */
@@ -48,7 +51,8 @@ export interface Destination {
   name: string;
   tagline: string;
   description: string;
-  image: string;
+  /** Optional authentic photograph; leave undefined until supplied. */
+  image?: string;
   nearby: string[]; // destination ids
   seasonNote: string;
 }
@@ -59,7 +63,7 @@ export interface Category {
   name: string;
   description: string;
   icon: string; // lucide icon key, resolved in components/CategoryIcon
-  image: string;
+  image?: string;
 }
 
 export interface Supplier {
@@ -139,7 +143,7 @@ export interface Article {
   slug: string;
   title: string;
   excerpt: string;
-  image: string;
+  image?: string;
   readMinutes: number;
   publishedAt: string;
   destinationIds: string[];
@@ -147,4 +151,15 @@ export interface Article {
   productIds: string[];
   sections: ArticleSection[];
   seo: { title: string; description: string; primaryKeyword: string; supportingKeywords: string[] };
+}
+
+/** Future media architecture (documented, not yet wired into the UI or a media backend). */
+export interface MediaAsset {
+  kind: "image" | "video";
+  url: string;
+  role: "cover" | "gallery" | "destination" | "category" | "supplier-video";
+  alt?: string;
+  source?: string; // photographer / supplier / agency
+  usagePermission?: "pending" | "granted" | "restricted";
+  licenceStatus?: "not-sourced" | "licensed" | "owned" | "supplier-provided";
 }

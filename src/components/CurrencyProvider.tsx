@@ -17,7 +17,7 @@ export function CurrencySelect({ className = "" }: { className?: string }) {
   return (
     <label className={`inline-flex items-center ${className}`}>
       <span className="sr-only">Currency</span>
-      <select value={currency} onChange={(e) => setCurrency(e.target.value as CurrencyCode)} className="min-h-11 cursor-pointer rounded-full border border-current/30 bg-transparent px-3 text-sm font-medium focus:outline-none">
+      <select value={currency} onChange={(e) => setCurrency(e.target.value as CurrencyCode)} className="min-h-11 cursor-pointer rounded-lg border border-current/30 bg-transparent px-3 text-sm font-medium lg:min-h-10">
         {(Object.keys(site.currencies) as CurrencyCode[]).map((c) => (
           <option key={c} value={c} className="text-ink">{site.currencies[c].label}</option>
         ))}

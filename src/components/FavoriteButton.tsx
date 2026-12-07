@@ -11,7 +11,7 @@ export function FavoriteButton({ productId, name }: { productId: string; name: s
       onClick={() => toggle(productId)}
       aria-pressed={on}
       aria-label={on ? `Remove ${name} from favorites` : `Save ${name} to favorites`}
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/90 text-primary shadow backdrop-blur hover:bg-white"
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-hairline bg-white text-primary hover:bg-canvas"
     >
       <Heart className={`h-5 w-5 ${on ? "fill-primary" : ""}`} />
     </button>

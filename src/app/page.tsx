@@ -8,7 +8,7 @@ import { buildMetadata, itemListLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { en } from "@/i18n/en";
 import { JsonLd } from "@/components/JsonLd";
-import { SceneImage } from "@/components/SceneImage";
+import { Button } from "@/components/ui/Button";
 import { SearchPanel } from "@/components/SearchPanel";
 import { DestinationCard } from "@/components/DestinationCard";
 import { CategoryCard } from "@/components/CategoryCard";
@@ -33,11 +33,11 @@ export default async function HomePage() {
   const t = en.hero;
 
   const editorial = [
-    { title: "Bangkok city experiences", href: "/bangkok", img: "/images/scenes/guide-city.svg", text: "Temples, river cruises and skyline views." },
-    { title: "Tropical island adventures", href: "/categories/island-tours", img: "/images/scenes/guide-island.svg", text: "Boat days across the Andaman Sea and Gulf of Thailand." },
-    { title: "Thai culture", href: "/pattaya/attractions", img: "/images/scenes/guide-culture.svg", text: "Wooden temples, performances and local heritage." },
-    { title: "Food and dining", href: "/categories/food-and-dining", img: "/images/scenes/guide-food.svg", text: "Cooking classes and dining worth planning a day around." },
-    { title: "Wellness and relaxation", href: "/categories/spa-and-wellness", img: "/images/scenes/guide-spa.svg", text: "Traditional massage and spa time." },
+    { title: "Bangkok city experiences", href: "/bangkok", text: "Temples, river cruises and skyline views." },
+    { title: "Tropical island adventures", href: "/categories/island-tours", text: "Boat days across the Andaman Sea and Gulf of Thailand." },
+    { title: "Thai culture", href: "/pattaya/attractions", text: "Wooden temples, performances and local heritage." },
+    { title: "Food and dining", href: "/categories/food-and-dining", text: "Cooking classes and dining worth planning a day around." },
+    { title: "Wellness and relaxation", href: "/categories/spa-and-wellness", text: "Traditional massage and spa time." },
   ];
   const values = [
     { Icon: MapPinned, title: "Local Knowledge", text: "Destination guides written around how trips actually work on the ground." },
@@ -70,13 +70,13 @@ export default async function HomePage() {
         {/* Readability: left-to-right on desktop, top-down on mobile. Photo stays visible. */}
         <div className="absolute inset-0 hidden bg-gradient-to-r from-primary-dark/85 via-primary-dark/40 via-45% to-transparent to-70% md:block" />
         <div className="absolute inset-0 bg-gradient-to-b from-primary-dark from-38% via-primary-dark/55 via-52% to-transparent to-72% md:hidden" />
-        <div className="container-x relative flex min-h-[720px] flex-col justify-start pb-28 pt-12 sm:min-h-[600px] sm:pb-28 sm:pt-16 md:min-h-[560px] md:justify-center lg:min-h-[620px] xl:min-h-[680px]">
+        <div className="container-x relative flex min-h-[680px] flex-col justify-start pb-28 pt-8 sm:min-h-[600px] sm:pb-28 sm:pt-16 md:min-h-[560px] md:justify-center lg:min-h-[620px] xl:min-h-[680px]">
           <p className="eyebrow !text-gold-light">{site.tagline.toUpperCase()}</p>
           <h1 id="hero-title" className="mt-3 max-w-3xl text-white [text-shadow:0_2px_18px_rgb(59_13_92/0.55)]">{t.h1a} <em className="font-display italic text-gold">{t.h1b}</em></h1>
           <p className="mt-4 max-w-xl text-base text-white/95 [text-shadow:0_1px_10px_rgb(59_13_92/0.6)] sm:text-lg">{t.description}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link href="/experiences" className="btn btn-gold sm:px-7">{t.primary}</Link>
-            <Link href="/destinations" className="btn btn-outline-light sm:px-7">{t.secondary}</Link>
+            <Button href="/experiences" variant="booking" size="lg" arrow fullWidth="mobile">{t.primary}</Button>
+            <Button href="/destinations" variant="outline" onDark size="lg" fullWidth="mobile">{t.secondary}</Button>
           </div>
         </div>
       </section>
@@ -117,7 +117,7 @@ export default async function HomePage() {
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {featured.map((p, i) => <li key={p.id}><ProductCard product={p} destination={destById[p.destinationId]} category={catById[p.categoryIds[0]]} priority={i < 2} /></li>)}
           </ul>
-          <p className="mt-8 text-center"><Link href="/experiences" className="btn btn-outline">Browse all experiences <ArrowRight className="h-4 w-4" aria-hidden /></Link></p>
+          <p className="mt-8 text-center"><Button href="/experiences" variant="outline" arrow>Browse all experiences</Button></p>
         </div>
       </section>
 
@@ -129,10 +129,9 @@ export default async function HomePage() {
           <ul className="grid gap-4 md:grid-cols-6 md:grid-rows-2">
             {editorial.map((e, i) => (
               <li key={e.href} className={`${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
-                <Link href={e.href} className="group relative block aspect-[16/10] overflow-hidden rounded-2xl md:aspect-auto md:h-64">
-                  <SceneImage src={e.img} alt="" className="transition duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/85 to-transparent" />
-                  <div className="absolute bottom-0 p-5 text-white"><h3 className="!text-2xl">{e.title}</h3><p className="mt-1 text-sm text-white/85">{e.text}</p><span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-gold-light">Explore <ArrowRight className="h-4 w-4" aria-hidden /></span></div>
+                {/* Empty neutral frame until authentic photography exists (no generated imagery). */}
+                <Link href={e.href} className="group relative flex aspect-[16/10] flex-col justify-end overflow-hidden rounded-xl border border-hairline bg-surface-muted p-5 md:aspect-auto md:h-64">
+                  <h3 className="!text-xl text-ink">{e.title}</h3><p className="mt-1 text-sm text-muted">{e.text}</p><span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden /></span>
                 </Link>
               </li>
             ))}
@@ -161,22 +160,20 @@ export default async function HomePage() {
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {articles.map((a) => <li key={a.id}><ArticleCard article={a} destinations={destinations} categories={categories} /></li>)}
           </ul>
-          <p className="mt-8 text-center"><Link href="/travel-guide" className="btn btn-outline">Read all travel guides</Link></p>
+          <p className="mt-8 text-center"><Button href="/travel-guide" variant="outline" arrow>Read all travel guides</Button></p>
         </div>
       </section>
 
       {/* 10 Final CTA */}
       <section className="section">
         <div className="container-x">
-          <div className="relative isolate overflow-hidden rounded-3xl bg-primary-dark px-6 py-12 text-center text-white sm:px-12 sm:py-16">
-            <SceneImage src="/images/scenes/dest-phuket.svg" alt="" sizes="100vw" className="opacity-25" />
-            <div className="absolute inset-0 bg-gradient-to-b from-primary-dark/60 to-primary-dark/90" />
+          <div className="relative isolate overflow-hidden rounded-xl bg-primary-dark px-6 py-12 text-center text-white sm:px-12 sm:py-16">
             <div className="relative">
               <h2 className="text-white">Ready for Your Thailand <em className="italic text-gold">Adventure?</em></h2>
               <p className="mx-auto mt-3 max-w-xl text-white/85">{site.slogan} Browse experiences or talk to our local team about your plans.</p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link href="/experiences" className="btn btn-gold">Find Your Next Experience</Link>
-                <Link href="/contact" className="btn btn-outline-light">Contact Our Local Team</Link>
+                <Button href="/experiences" variant="booking" size="lg" arrow fullWidth="mobile">Find your next experience</Button>
+                <Button href="/contact" variant="outline" onDark size="lg" fullWidth="mobile">Contact our local team</Button>
               </div>
             </div>
           </div>

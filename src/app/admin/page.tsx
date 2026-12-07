@@ -2,6 +2,7 @@ import { assertAdmin } from "@/lib/admin/guard";
 import { demoStore } from "@/lib/admin/demo-store";
 import { resetDemoAction } from "@/lib/admin/actions";
 import { catalog } from "@/lib/repositories";
+import { Button } from "@/components/ui/Button";
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ reset?: string }> }) {
   assertAdmin();
@@ -12,5 +13,5 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     {sp.reset && <p role="status" className="mt-3 rounded-lg bg-canvas p-3 text-sm">Demo data reset to the seed catalogue.</p>}
     <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">{stats.map(([l, n]) => <li key={l} className="card p-4"><p className="text-xs text-muted">{l}</p><p className="text-2xl font-bold">{n}</p></li>)}</ul>
     <div className="card mt-6 p-4 text-sm"><p className="font-semibold">Demo storage</p><p className="mt-1 text-muted">{modified ? "Local demo edits exist." : "Using unmodified seed data."} Stored in <code>.data/demo-admin.json</code>. Not a database.</p>
-      <form action={resetDemoAction} className="mt-3"><button className="btn btn-outline !min-h-10 !text-sm">Reset demo data</button></form></div></>);
+      <form action={resetDemoAction} className="mt-3"><Button type="submit" variant="outline" size="sm">Reset demo data</Button></form></div></>);
 }

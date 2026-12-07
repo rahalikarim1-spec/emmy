@@ -20,11 +20,7 @@ export const products: TourismProduct[] = [
       "Live entertainment on selected departures",
       "Hotel transfer options available on request"
     ],
-    "images": [
-      "/images/scenes/bangkok-sunset.svg",
-      "/images/scenes/cruise.svg",
-      "/images/scenes/dest-bangkok.svg"
-    ],
+    "images": [],
     "durationMinutes": 150,
     "priceTHB": 1590,
     "childPriceTHB": 1190,
@@ -83,11 +79,7 @@ export const products: TourismProduct[] = [
       "Views of Rama VIII Bridge and the old city",
       "Buffet with Thai and international dishes"
     ],
-    "images": [
-      "/images/scenes/cruise.svg",
-      "/images/scenes/bangkok-sunset.svg",
-      "/images/scenes/dest-bangkok.svg"
-    ],
+    "images": [],
     "durationMinutes": 120,
     "priceTHB": 1290,
     "childPriceTHB": 990,
@@ -143,11 +135,7 @@ export const products: TourismProduct[] = [
       "Glass-floor experience",
       "360-degree skyline views"
     ],
-    "images": [
-      "/images/scenes/skyline.svg",
-      "/images/scenes/bangkok-sunset.svg",
-      "/images/scenes/dest-bangkok.svg"
-    ],
+    "images": [],
     "durationMinutes": 90,
     "priceTHB": 990,
     "childPriceTHB": 790,
@@ -202,11 +190,7 @@ export const products: TourismProduct[] = [
       "Marine park shows",
       "Good fit for families"
     ],
-    "images": [
-      "/images/scenes/elephant.svg",
-      "/images/scenes/dest-bangkok.svg",
-      "/images/scenes/skyline.svg"
-    ],
+    "images": [],
     "durationMinutes": 360,
     "priceTHB": 1450,
     "childPriceTHB": 1250,
@@ -262,11 +246,7 @@ export const products: TourismProduct[] = [
       "Ingredient and market introduction",
       "Eat what you cook"
     ],
-    "images": [
-      "/images/scenes/cooking.svg",
-      "/images/scenes/dest-bangkok.svg",
-      "/images/scenes/guide-food.svg"
-    ],
+    "images": [],
     "durationMinutes": 210,
     "priceTHB": 1350,
     "supplierCostTHB": 980,
@@ -322,11 +302,7 @@ export const products: TourismProduct[] = [
       "Relaxing treatment rooms",
       "Flexible time slots"
     ],
-    "images": [
-      "/images/scenes/spa.svg",
-      "/images/scenes/guide-spa.svg",
-      "/images/scenes/dest-bangkok.svg"
-    ],
+    "images": [],
     "durationMinutes": 120,
     "priceTHB": 1200,
     "supplierCostTHB": 800,
@@ -381,11 +357,7 @@ export const products: TourismProduct[] = [
       "Seaside setting",
       "Cultural performances on selected days"
     ],
-    "images": [
-      "/images/scenes/sanctuary.svg",
-      "/images/scenes/dest-pattaya.svg",
-      "/images/scenes/guide-culture.svg"
-    ],
+    "images": [],
     "durationMinutes": 150,
     "priceTHB": 550,
     "childPriceTHB": 275,
@@ -441,11 +413,7 @@ export const products: TourismProduct[] = [
       "Beach time on Coral Island",
       "Optional water activities"
     ],
-    "images": [
-      "/images/scenes/beach.svg",
-      "/images/scenes/dest-pattaya.svg",
-      "/images/scenes/island.svg"
-    ],
+    "images": [],
     "durationMinutes": 420,
     "priceTHB": 1100,
     "childPriceTHB": 900,
@@ -502,11 +470,7 @@ export const products: TourismProduct[] = [
       "Snorkelling stops",
       "Scenic limestone cliffs"
     ],
-    "images": [
-      "/images/scenes/island.svg",
-      "/images/scenes/dest-phuket.svg",
-      "/images/scenes/beach.svg"
-    ],
+    "images": [],
     "durationMinutes": 540,
     "priceTHB": 2190,
     "childPriceTHB": 1790,
@@ -564,11 +528,7 @@ export const products: TourismProduct[] = [
       "Observation and feeding by guides",
       "Local interpretation"
     ],
-    "images": [
-      "/images/scenes/elephant.svg",
-      "/images/scenes/dest-phuket.svg",
-      "/images/scenes/island.svg"
-    ],
+    "images": [],
     "durationMinutes": 240,
     "priceTHB": 1890,
     "childPriceTHB": 1490,
@@ -626,11 +586,7 @@ export const products: TourismProduct[] = [
       "Flexible itinerary",
       "Swimming and snorkelling stops"
     ],
-    "images": [
-      "/images/scenes/yacht.svg",
-      "/images/scenes/dest-phuket.svg",
-      "/images/scenes/island.svg"
-    ],
+    "images": [],
     "durationMinutes": 480,
     "priceTHB": 6500,
     "supplierCostTHB": 5200,
@@ -684,11 +640,7 @@ export const products: TourismProduct[] = [
       "Longtail boat experience",
       "Snorkelling and beach time"
     ],
-    "images": [
-      "/images/scenes/island.svg",
-      "/images/scenes/dest-krabi.svg",
-      "/images/scenes/beach.svg"
-    ],
+    "images": [],
     "durationMinutes": 480,
     "priceTHB": 1290,
     "childPriceTHB": 1090,
@@ -747,11 +699,7 @@ export const products: TourismProduct[] = [
       "Family-friendly",
       "Easy day trip from the town centre"
     ],
-    "images": [
-      "/images/scenes/waterpark.svg",
-      "/images/scenes/dest-hua-hin.svg",
-      "/images/scenes/beach.svg"
-    ],
+    "images": [],
     "durationMinutes": 360,
     "priceTHB": 890,
     "childPriceTHB": 690,

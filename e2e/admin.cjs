@@ -58,7 +58,7 @@ const walk = (d, o = []) => { for (const f of fs.readdirSync(d, { withFileTypes:
     await p.goto(A + "/admin/products/" + newId);
     await p.locator("[name=priceTHB]").fill("4000"); await p.locator("[name=supplierCostTHB]").fill("3000");
     await p.locator("form [name=status]").selectOption("active");
-    await p.locator("[name=images]").fill("/images/scenes/yacht.svg\nhttps://cdn.invalid/a.jpg");
+    await p.locator("[name=images]").fill("/images/photos/yacht.jpg\nhttps://cdn.invalid/a.jpg");
     await p.getByRole("button", { name: "Save to demo storage" }).click(); await p.getByText("Saved to demo storage.").waitFor();
     ok(/25\.0%/.test(await p.locator("main").innerText()), "margin 25%");
     await p.goto(A + "/admin/products/" + newId); await p.locator("[name=images]").fill("javascript:alert(1)"); await p.getByRole("button", { name: "Save to demo storage" }).click();

@@ -1,5 +1,8 @@
 # Project status (updated 2026-12-07)
 
+**UI/UX V2 (branch `feature/getngo-uiux-v2`, local only, not pushed):** global flat button system (`ui/Button`), one-action product cards, generated imagery removed (empty neutral frames), social/structured-data image fallback, refined typography, contact widget and hero. See `DESIGN_SYSTEM.md` and `docs/QA_REPORT.md`.
+
+
 **Brand: Get & Go (GETNGO)**, migrated from the discontinued "Sawasdee Thai Trip" on `feature/getngo-rebranding` (local commits, not pushed). Final domain pending. Indexing disabled. No real payments. Architecture, routes and slugs unchanged.
 
 
@@ -14,7 +17,7 @@
 - Docs: this set + `docs/IMAGE_MANIFEST.md`.
 
 ## Not done / blocked on the owner
-1. **Production photography** (all images are SVG placeholders; no licences exist). See `docs/IMAGE_MANIFEST.md`.
+1. **Authentic supplier photography** (UI/UX V2 removed all generated illustrations; image slots are empty neutral containers; the AI-generated hero is the only photo-style image). See `docs/IMAGE_MANIFEST.md`.
 2. Real contact channels (WhatsApp, LINE, emails), social links, business identity/address/licence, legal text (policies are drafts needing counsel).
 3. Real supplier data, prices, partner/affiliate URLs, cancellation terms. Until `isDemo=false`, product pages are noindex.
 4. Keyword research / difficulty validation of `src/config/keywords.ts`; GA4/GTM/Search Console tracking (not implemented).
@@ -25,4 +28,4 @@
 9. Confirm provenance/licence of the supplied Get & Go logo artwork and have a designer review it; confirm the domain, then set `NEXT_PUBLIC_SITE_URL` + mailbox env vars. If the old domain was ever public, plan a 301 migration + Search Console (not activated). `docker build` verification on a machine with Docker. Cross-browser + real-device + Lighthouse testing. Rate limiting/spam protection for `/api/inquiries`.
 
 ## Suggested next steps (priority)
-1. Source/commission photography → replace placeholders. 2. Confirm business identity + contact channels. 3. Pick DB + implement repository + auth. 4. Real supplier/product data (flip `isDemo`). 5. GA4/GTM + consent. 6. Launch checklist: set `ALLOW_INDEXING=true` (build+runtime), submit sitemap.
+1. Source/commission supplier photography → fill the empty image slots. 2. Confirm business identity + contact channels. 3. Pick DB + implement repository + auth. 4. Real supplier/product data (flip `isDemo`). 5. GA4/GTM + consent. 6. Launch checklist: set `ALLOW_INDEXING=true` (build+runtime), submit sitemap.

@@ -15,7 +15,7 @@ export default async function DestinationsPage() {
   return (
     <>
       <JsonLd data={itemListLd(destinations.map((d) => ({ name: d.name, path: `/${d.slug}` })))} />
-      <PageHero crumbs={[{ name: "Destinations", path: "/destinations" }]} title="Thailand Destinations" intro="Five destinations to start with. Each page covers the best experiences, seasonal notes and nearby options." image="/images/scenes/dest-phuket.svg" />
+      <PageHero crumbs={[{ name: "Destinations", path: "/destinations" }]} title="Thailand Destinations" intro="Five destinations to start with. Each page covers the best experiences, seasonal notes and nearby options." />
       <section className="container-x section">
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">{destinations.map((d) => <li key={d.id}><DestinationCard destination={d} /></li>)}</ul>
       </section>

@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "gen:images": "node scripts/generate-images.mjs",
     "gen:manifest": "node scripts/gen-image-manifest.mjs",
+    "validate:images": "node scripts/validate-images.mjs",
     "audit:seo": "node scripts/seo-audit.mjs"
   },
   "dependencies": {

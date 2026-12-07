@@ -3,6 +3,7 @@ import { can, type Role } from "@/lib/admin/roles";
 import { categories, experienceTypes } from "@/data/categories";
 import { destinations } from "@/data/destinations";
 import type { TourismProduct } from "@/lib/types";
+import { Button } from "@/components/ui/Button";
 
 // Server component: supplier cost is rendered into the admin HTML only for permitted roles and
 // never passed to a client component.
@@ -46,7 +47,7 @@ export function ProductForm({ role, product, error, saved }: { role: Role; produ
           <label className={lbl}>Not included (one per line)<textarea name="exclusions" rows={4} defaultValue={p?.exclusions.join("\n")} className="input mt-1 font-normal" {...dis(content)} /></label>
         </div>
         <label className={lbl}>Meeting point<input name="meetingPoint" defaultValue={p?.meetingPoint} className="input mt-1 font-normal" {...dis(content)} /></label>
-        <label className={lbl}>Image references (one per line: /images/… path or https URL)<textarea name="images" rows={3} defaultValue={p?.images.join("\n") ?? "/images/scenes/guide.svg"} className="input mt-1 font-mono text-sm font-normal" {...dis(content)} /></label>
+        <label className={lbl}>Image references (optional, one per line: /images/photos/… path or https URL; authentic supplier photos only, leave empty until supplied)<textarea name="images" rows={3} defaultValue={p?.images.join("\n") ?? ""} className="input mt-1 font-mono text-sm font-normal" {...dis(content)} /></label>
       </fieldset>
 
       <fieldset className="card grid gap-4 p-4"><legend className="px-1 text-sm font-bold">SEO</legend>
@@ -55,7 +56,7 @@ export function ProductForm({ role, product, error, saved }: { role: Role; produ
         <div className="grid gap-4 md:grid-cols-2"><label className={lbl}>Primary keyword<input name="primaryKeyword" defaultValue={p?.seo.primaryKeyword} className="input mt-1 font-normal" {...dis(content)} /></label>
           <label className={lbl}>Supporting keywords (comma separated)<input name="supportingKeywords" defaultValue={p?.seo.supportingKeywords.join(", ")} className="input mt-1 font-normal" {...dis(content)} /></label></div>
       </fieldset>
-      <button className="btn btn-gold">Save to demo storage</button>
+      <Button type="submit" variant="primary" size="lg">Save to demo storage</Button>
     </form>
   );
 }
