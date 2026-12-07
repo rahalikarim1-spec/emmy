@@ -1,4 +1,4 @@
-// Generates placeholder scene artwork into /public/images (brand logos: see generate-brand.py).
+// Generates placeholder scene artwork into /public/images (brand logos: see prep-logo.py).
 // Replace scenes with licensed photography before launch (same filenames or update data).
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -180,5 +180,5 @@ const hero = () =>
 writeFileSync(`${out}/scenes/hero-wat-arun.svg`, hero());
 for (const [name, fn] of Object.entries(scenes)) writeFileSync(`${out}/scenes/${name}.svg`, fn());
 
-// Logos/icons are NOT generated here any more: see scripts/generate-brand.py + generate-brand.mjs (Get & Go brand).
+// Logos/icons are NOT generated here any more: see scripts/prep-logo.py (Get & Go brand).
 console.log("images generated");

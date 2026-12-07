@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   // Staging protection: noindex unless ALLOW_INDEXING=true. Individual pages can still force noindex.
   robots: site.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: [{ url: "/images/brand/getngo-icon.svg", type: "image/svg+xml" }, { url: "/images/brand/getngo-icon.png", type: "image/png" }], apple: "/images/brand/getngo-apple-touch-icon.png" },
+  icons: { icon: [{ url: "/images/brand/getngo-favicon-32.png", sizes: "32x32", type: "image/png" }, { url: "/images/brand/getngo-icon.png", sizes: "512x512", type: "image/png" }], apple: "/images/brand/getngo-apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",
 };
 export const viewport: Viewport = { themeColor: "#3B0D5C", width: "device-width", initialScale: 1, viewportFit: "cover" };

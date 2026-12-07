@@ -8,14 +8,14 @@ export async function Footer() {
   const [destinations, categories] = await Promise.all([catalog.listDestinations(), catalog.listCategories()]);
   const col = "space-y-1";
   const a = "inline-flex min-h-11 min-w-11 items-center lg:min-h-8 text-white/75 hover:text-gold-light";
-  const h = "mb-3 font-sans text-sm font-semibold uppercase tracking-wider text-gold";
+  const h = "mb-3 !font-sans !text-sm font-semibold uppercase !tracking-wider !leading-normal text-gold";
   const year = new Date().getFullYear();
   return (
     <footer className="mt-10 bg-primary-dark pb-24 pt-14 text-white md:pb-10">
       <div className="container-x">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))]">
           <div className="space-y-4">
-            <Logo variant="full" className="h-12" />
+            <Logo variant="footer" className="h-14 w-[232px]" />
             <p className="max-w-xs text-sm text-white/75"><span className="font-medium text-gold-light">{site.tagline}</span> {site.slogan} Local knowledge, carefully selected experiences and transparent booking across Thailand.</p>
             <p className="flex items-center gap-2 text-sm text-white/75"><Mail className="h-4 w-4 text-gold" aria-hidden />{site.contact.email || site.contact.bookingEmail ? (site.contact.email || site.contact.bookingEmail) : "Business email: placeholder (not configured)"}</p>
             <p className="text-xs text-white/50">Social: Facebook · Instagram · TikTok · YouTube (placeholders, not yet linked)</p>

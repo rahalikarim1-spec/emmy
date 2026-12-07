@@ -22,7 +22,7 @@
 6. Real authentication/authorization before the admin can exist in production; admin modules other than Products are read-only.
 7. Payments (Stripe Thailand/Omise/PromptPay hosted checkout, webhooks, idempotency, refunds, audit log): intentionally inactive.
 8. Live exchange rates; multilingual content (scaffold only); Hua Hin / Krabi activity depth (single/zero products in some categories).
-9. Supply the final Get & Go logo artwork (current logo is a temporary generated wordmark) and have a designer review it; confirm the domain, then set `NEXT_PUBLIC_SITE_URL` + mailbox env vars. If the old domain was ever public, plan a 301 migration + Search Console (not activated). `docker build` verification on a machine with Docker. Cross-browser + real-device + Lighthouse testing. Rate limiting/spam protection for `/api/inquiries`.
+9. Confirm provenance/licence of the supplied Get & Go logo artwork and have a designer review it; confirm the domain, then set `NEXT_PUBLIC_SITE_URL` + mailbox env vars. If the old domain was ever public, plan a 301 migration + Search Console (not activated). `docker build` verification on a machine with Docker. Cross-browser + real-device + Lighthouse testing. Rate limiting/spam protection for `/api/inquiries`.
 
 ## Suggested next steps (priority)
 1. Source/commission photography → replace placeholders. 2. Confirm business identity + contact channels. 3. Pick DB + implement repository + auth. 4. Real supplier/product data (flip `isDemo`). 5. GA4/GTM + consent. 6. Launch checklist: set `ALLOW_INDEXING=true` (build+runtime), submit sitemap.

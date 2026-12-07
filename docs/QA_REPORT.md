@@ -68,3 +68,9 @@ Branch `feature/getngo-rebranding`, production build with `ALLOW_INDEXING=false`
 - `scripts/seo-audit.mjs` (SITE_URL=http://localhost:3000): 0 FAIL, 58 pages crawled, internal links resolve.
 - Lint: not run, ESLint is not installed in this project (no lint script). TypeScript: `tsc --noEmit` clean.
 - Docker build and a public preview remain unverified/unavailable.
+
+## Final logo integration (approved Get & Go artwork), 2026-12-07
+Header/logo geometry: header 64px (<1024) / 80px (≥1024); logo 151×32 (wordmark crop) <1024px, 166×40 at 1024–1535px, 182×44 ≥1536px.
+- `e2e/header.cjs`: ALL PASS at 296/360/390/430/768/1024/1280/1440/1920 (no overlap/overflow, constant size under repeated scrolling, CLS<0.03, logo never a shift source).
+- Journeys 12/12, admin 10/10, viewports clean (only the pre-existing search `<select>` 32px targets), SEO crawl 0 FAIL, `tsc` clean.
+- Also fixed a pre-existing footer defect: the column headings (h2) rendered at 40px Playfair because the unlayered global `h2` rule beat the Tailwind utilities; now forced with `!` modifiers.

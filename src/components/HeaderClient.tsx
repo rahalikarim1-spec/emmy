@@ -29,7 +29,7 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
   return (
     <header className="sticky top-0 z-40 bg-primary-dark text-white shadow-[0_2px_14px_-6px_rgb(0_0_0/0.5)]">
       <div className="container-x flex h-16 items-center justify-between gap-3 lg:h-20">
-        <Logo variant="full" className="h-8 lg:h-9 2xl:h-10" />
+        <Logo variant="header" className="h-8 w-[151px] lg:h-10 lg:w-[166px] 2xl:h-11 2xl:w-[182px]" />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           <div className="group relative">
@@ -60,7 +60,7 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
           <div aria-hidden="true" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col overflow-y-auto bg-white text-ink shadow-2xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
             <div className="flex items-center justify-between border-b border-hairline bg-primary-dark px-4 py-3">
-              <Logo variant="compact" className="h-8" />
+              <Logo variant="drawer" className="h-10 w-[166px]" />
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full text-white hover:bg-white/10"><X className="h-6 w-6" /></button>
             </div>
             <nav aria-label="Mobile" className="flex-1 p-3 text-base">
