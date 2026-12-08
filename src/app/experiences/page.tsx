@@ -7,6 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { SearchPanel } from "@/components/SearchPanel";
 import { ProductGrid } from "@/components/ProductGrid";
+import { DecorImage } from "@/components/Decor";
 import { Button } from "@/components/ui/Button";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -61,9 +62,10 @@ export default async function ExperiencesPage({ searchParams }: { searchParams: 
           </nav>
         </div>
         {products.length ? (
-          <ProductGrid products={products} destinations={destinations} categories={categories} />
+          <ProductGrid srHeading="Matching experiences" products={products} destinations={destinations} categories={categories} />
         ) : (
           <div className="card mx-auto max-w-lg p-10 text-center">
+            <DecorImage name="pin" w={67} h={96} className="pop-in mx-auto mb-3 h-24 w-auto" />
             <h2 className="!text-2xl">No experiences match those filters</h2>
             <p className="mt-2 text-muted">Try removing a filter, or ask our local team to help find something suitable.</p>
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row"><Button href="/experiences" variant="primary">Reset filters</Button><Button href="/contact" variant="outline">Ask our team</Button></div>

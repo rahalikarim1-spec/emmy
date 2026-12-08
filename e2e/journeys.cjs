@@ -19,7 +19,7 @@ const ok = (c, m) => { if (!c) throw new Error(m); };
   await step("J1", "Home → Bangkok → Dinner Cruises → Product", async () => {
     const p = await newPage(desktop);
     await p.goto(BASE + "/");
-    await p.getByRole("link", { name: "Explore things to do in Bangkok" }).click();
+    await p.getByRole("link", { name: "Explore Bangkok" }).click();
     await expectUrl(p, /\/bangkok$/);
     ok(/Things to Do in Bangkok/.test(await p.locator("h1").innerText()), "h1 mismatch");
     await p.locator('main a[href="/bangkok/dinner-cruises"]').first().click();
@@ -33,7 +33,7 @@ const ok = (c, m) => { if (!c) throw new Error(m); };
   await step("J2", "Home → Phuket → Island Tours → Product", async () => {
     const p = await newPage(desktop);
     await p.goto(BASE + "/");
-    await p.getByRole("link", { name: "Explore things to do in Phuket" }).click();
+    await p.getByRole("link", { name: "Explore Phuket" }).click();
     await expectUrl(p, /\/phuket$/);
     await p.locator('main a[href="/phuket/island-tours"]').first().click();
     await expectUrl(p, /\/phuket\/island-tours$/);

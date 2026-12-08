@@ -31,7 +31,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     <>
       <JsonLd data={itemListLd(products.map((p) => ({ name: p.name, path: `/experiences/${p.slug}` })))} />
       <PageHero crumbs={[{ name: "Categories", path: "/categories" }, { name: c.name, path: `/categories/${c.slug}` }]} title={`${c.name} in Thailand`} intro={c.description} image={c.image} />
-      <section className="container-x section"><ProductGrid products={products} destinations={destinations} categories={categories} /></section>
+      <section className="container-x section"><ProductGrid srHeading="Available experiences" products={products} destinations={destinations} categories={categories} /></section>
       <section className="bg-white section"><div className="container-x grid gap-8 md:grid-cols-2">
         {matchingDest.length > 0 && <div><h2 className="!text-2xl text-primary-dark">Where to find {c.name.toLowerCase()}</h2><ul className="mt-3 space-y-1">{matchingDest.map(({ d, s }) => <li key={`${d.id}${s}`}><Link className="link" href={`/${d.slug}/${s}`}>Explore {d.name} {c.name.toLowerCase()}</Link></li>)}</ul></div>}
         <div><h2 className="!text-2xl text-primary-dark">Related categories</h2><ul className="mt-3 space-y-1">{related.map((r) => <li key={r.id}><Link className="link" href={`/categories/${r.slug}`}>{r.name} in Thailand</Link></li>)}</ul></div>

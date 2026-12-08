@@ -10,6 +10,7 @@ import { buildMetadata, itemListLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { en } from "@/i18n/en";
 import { JsonLd } from "@/components/JsonLd";
+import { DecorImage } from "@/components/Decor";
 import { Button } from "@/components/ui/Button";
 import { SearchPanel } from "@/components/SearchPanel";
 import { DestinationCard } from "@/components/DestinationCard";
@@ -66,17 +67,17 @@ export default async function HomePage() {
             height={941}
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-x-0 bottom-0 -z-10 h-[66%] w-full object-cover object-[55%_30%] md:inset-0 md:h-full md:object-[center_right]"
+            className="absolute inset-x-0 bottom-0 -z-10 h-[74%] w-full object-cover object-[55%_26%] md:inset-0 md:h-full md:object-[center_right]"
           />
         </picture>
         {/* Readability: left-to-right on desktop, top-down on mobile. Photo stays visible. */}
         <div className="absolute inset-0 hidden bg-gradient-to-r from-primary-dark/85 via-primary-dark/40 via-45% to-transparent to-70% md:block" />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary-dark from-38% via-primary-dark/55 via-52% to-transparent to-72% md:hidden" />
-        <div className="container-x relative flex min-h-[680px] flex-col justify-start pb-28 pt-8 sm:min-h-[600px] sm:pb-28 sm:pt-16 md:min-h-[560px] md:justify-center lg:min-h-[620px] xl:min-h-[680px]">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary-dark from-26% via-primary-dark/50 via-44% to-transparent to-64% md:hidden" />
+        <div className="container-x relative flex min-h-[600px] flex-col justify-start pb-24 pt-6 sm:min-h-[600px] sm:pb-28 sm:pt-16 md:min-h-[560px] md:justify-center lg:min-h-[620px] xl:min-h-[680px]">
           <p className="eyebrow !text-gold-light">{site.tagline.toUpperCase()}</p>
           <h1 id="hero-title" className="mt-3 max-w-3xl text-white [text-shadow:0_2px_18px_rgb(59_13_92/0.55)]">{t.h1a} <em className="font-display italic text-gold">{t.h1b}</em></h1>
-          <p className="mt-4 max-w-xl text-base text-white/95 [text-shadow:0_1px_10px_rgb(59_13_92/0.6)] sm:text-lg">{t.description}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <p className="mt-3 max-w-[30ch] text-[0.9375rem] leading-snug text-white/95 [text-shadow:0_1px_10px_rgb(59_13_92/0.6)] min-[420px]:max-w-[36ch] sm:mt-4 sm:max-w-xl sm:text-lg sm:leading-relaxed">{t.description}</p>
+          <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:gap-3">
             <Button href="/experiences" variant="booking" size="lg" arrow fullWidth="mobile">{t.primary}</Button>
             <Button href="/destinations" variant="outline" onDark size="lg" fullWidth="mobile">{t.secondary}</Button>
           </div>
@@ -171,6 +172,8 @@ export default async function HomePage() {
       <section className="section">
         <div className="container-x">
           <div className="relative isolate overflow-hidden rounded-xl bg-primary-dark px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+            <DecorImage name="island" w={126} h={160} className="absolute -bottom-2 left-6 hidden h-40 w-auto opacity-95 lg:block" />
+            <DecorImage name="longtail" w={190} h={103} className="absolute bottom-3 right-6 hidden h-24 w-auto opacity-95 lg:block" />
             <div className="relative">
               <h2 className="text-white">Ready for Your Thailand <em className="italic text-gold">Adventure?</em></h2>
               <p className="mx-auto mt-3 max-w-xl text-white/85">{site.slogan} Browse experiences or talk to our local team about your plans.</p>

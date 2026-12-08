@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const BASE = process.env.BASE || "http://localhost:3102";
 const widths = [296, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
 const pages = ["/", "/destinations", "/bangkok", "/bangkok/dinner-cruises", "/categories", "/categories/dinner-cruises", "/experiences", "/experiences?destination=phuket", "/experiences/bangkok-dinner-cruise", "/experiences/phi-phi-island-tour", "/travel-guide", "/about", "/contact", "/faq", "/booking?product=bangkok-dinner-cruise&date=2027-01-15&adults=2&children=0", "/favorites", "/my-bookings", "/this-page-does-not-exist"];
-const allowedImg = [/^\/images\/brand\//, /^\/images\/hero\//, /^\/images\/media\//, /^\/_next\/image\?url=%2Fimages%2F(hero|media|brand)%2F/];
+const allowedImg = [/^\/images\/brand\//, /^\/images\/hero\//, /^\/images\/media\//, /^\/images\/decor\//, /^\/_next\/image\?url=%2Fimages%2F(hero|media|brand|decor)%2F/];
 (async () => {
   const b = await chromium.launch(); const issues = []; const imgIssues = []; let buttons = 0, imgs = 0;
   for (const w of widths) {

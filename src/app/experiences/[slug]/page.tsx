@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <Link href={`/${dest.slug}`} className="inline-flex min-h-11 items-center gap-1.5 hover:text-primary"><MapPin className="h-4 w-4 text-gold" aria-hidden />{dest.name}</Link>
               <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-gold" aria-hidden />{formatDuration(p.durationMinutes)}</span>
               {primaryCat && <Link href={`/categories/${primaryCat.slug}`} className="inline-flex min-h-11 items-center hover:text-primary">{primaryCat.name}</Link>}
-              {p.isDemo && <span className="self-center rounded-md bg-hairline px-2 py-0.5 text-xs">Demo data</span>}
+              {p.isDemo && <span className="self-center rounded-md bg-hairline px-2 py-0.5 text-xs text-ink">Demo data</span>}
             </p>
           </header>
         </div>

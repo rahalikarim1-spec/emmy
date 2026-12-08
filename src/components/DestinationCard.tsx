@@ -7,7 +7,7 @@ import { Photo } from "./Photo";
 export function DestinationCard({ destination, className = "" }: { destination: Destination; className?: string }) {
   const hasPhoto = !!destination.image;
   return (
-    <Link href={`/${destination.slug}`} className={`group relative block aspect-[3/4] overflow-hidden rounded-xl border border-hairline bg-surface-muted ${className}`} aria-label={`Explore things to do in ${destination.name}`}>
+    <Link href={`/${destination.slug}`} className={`group relative block aspect-[3/4] overflow-hidden rounded-xl border border-hairline bg-surface-muted ${className}`}>
       <Photo src={destination.image} alt={`${destination.name}, Thailand`} sizes="(max-width: 768px) 70vw, 20vw" className="transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
       {hasPhoto && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />}
       <div className={`absolute inset-x-0 bottom-0 p-4 ${hasPhoto ? "text-white" : "text-ink"}`}>

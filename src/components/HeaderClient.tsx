@@ -29,8 +29,8 @@ export function HeaderClient({ destinations, categories, primary }: Props) {
   const linkCls = "whitespace-nowrap rounded-lg px-1.5 py-2 text-sm font-medium text-white/90 hover:text-gold-light 2xl:px-2";
   return (
     <header className="sticky top-0 z-40 bg-primary-dark text-white shadow-[0_2px_14px_-6px_rgb(0_0_0/0.5)]">
-      <div className="container-x flex h-16 items-center justify-between gap-3 lg:h-20">
-        <Logo variant="header" className="h-8 w-[151px] lg:h-10 lg:w-[166px] 2xl:h-11 2xl:w-[182px]" />
+      <div className="container-x flex h-14 items-center justify-between gap-2 sm:h-16 lg:h-20">
+        <Logo variant="header" className="h-[26px] w-[122px] sm:h-8 sm:w-[151px] lg:h-10 lg:w-[166px] 2xl:h-11 2xl:w-[182px]" />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           <div className="group relative">

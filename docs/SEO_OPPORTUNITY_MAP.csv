@@ -1,0 +1,9 @@
+proposed_url,page_type,search_intent_hypothesis,keyword_theme,parent_hub,supporting_content,products_to_link,internal_links,prerequisites,status,notes
+/bangkok/dinner-cruises,existing dest-category,commercial investigation,bangkok dinner cruise,/bangkok,/travel-guide/how-to-choose-a-bangkok-dinner-cruise,bangkok-dinner-cruise,from guide + category + destination,supplier-confirmed product data,existing,volumes not validated
+/phuket/island-tours,existing dest-category,commercial investigation,phuket island tours,/phuket,/travel-guide/best-island-tours-in-thailand,island tour products,guide + hub,real products + photos,existing,volumes not validated
+/travel-guide/phuket-vs-krabi,existing guide,informational comparison,phuket vs krabi,/travel-guide,n/a,island tours,destination hubs,editorial review + author,existing,hypothesis only
+/travel-guide/hua-hin-day-trips-from-bangkok,new guide,informational,hua hin from bangkok,/travel-guide,n/a,hua-hin products,/hua-hin + /hua-hin/activities,verified transport facts; supplier products,proposed,fills the Hua Hin link gap (2 inlinks)
+/travel-guide/thailand-with-kids,new guide,informational,thailand with kids,/travel-guide,family-friendly-activities-in-bangkok,family products,family guide + categories,supplier child policies,proposed,must not duplicate the Bangkok family guide
+/travel-guide/best-time-to-visit-thailand,new guide,informational,best time to visit thailand,/travel-guide,n/a,destination hubs,all 5 destinations,verified seasonal data,proposed,high competition expected; hypothesis
+/categories/airport-transfers,new category,transactional,thailand airport transfer,/categories,n/a,transfer products,destinations,supplier + licence for transport,proposed,only if the business will sell transfers
+fr/* (French version),new language,mixed,thailand activites en francais,n/a,n/a,all,hreflang set,translation + EU payment flow,proposed,market hypothesis for the Europe audience; needs validation

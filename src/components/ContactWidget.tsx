@@ -28,6 +28,8 @@ export function ContactWidget() {
 
   if (pathname.startsWith("/admin")) return null;
 
+  // On the booking and contact pages the primary action is the form itself; on mobile the FAB would cover its CTA.
+  const quiet = pathname.startsWith("/booking") || pathname === "/contact";
   const msg = productName
     ? `Hello Get & Go, I am interested in the ${productName}. Could you please provide more information?`
     : "Hello Get & Go, I would like help planning my trip to Thailand.";
@@ -44,7 +46,7 @@ export function ContactWidget() {
   ];
 
   return (
-    <div className="fixed right-4 z-40 md:!bottom-6" style={{ bottom }}>
+    <div className={`fixed right-4 z-40 md:!bottom-6 ${quiet ? "max-md:hidden" : ""}`} style={{ bottom }}>
       {open && (
         <div ref={panel} id="contact-panel" role="dialog" aria-label="Contact the Get & Go local team" className="absolute bottom-14 right-0 w-[min(20rem,calc(100vw-2rem))] origin-bottom-right rounded-xl border border-hairline bg-white p-4 text-ink shadow-lg">
           <div className="flex items-start justify-between gap-2">

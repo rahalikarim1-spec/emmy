@@ -17,7 +17,8 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
  *  - icon        square 44px ghost           -> icon-only utilities (always give an aria-label)
  *  - destructive red                         -> irreversible actions
  * Rules: flat colours only (no gradients/glow/shadows), 8px radius, sentence-case labels, >=44px touch target
- * below 1024px, labels never wrap (except fullWidth, which balances), colour/background transitions only.
+ * below 1024px, labels never wrap (except fullWidth, which balances). Motion (V4): 200ms colour transitions, a 2px arrow nudge on hover and a
+ * 0.98 press scale; all disabled under prefers-reduced-motion. No size/layout animation.
  * Circular shapes are reserved for genuinely circular utilities (favourite heart, contact FAB), not CTAs.
  */
 export type ButtonVariant = "primary" | "booking" | "secondary" | "outline" | "ghost" | "text" | "icon" | "destructive";
@@ -42,8 +43,8 @@ type ButtonProps = Common & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "class
 type LinkProps = Common & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className" | "children" | "href"> & { href: string; disabled?: boolean };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium leading-tight no-underline select-none cursor-pointer " +
-  "transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "group/btn inline-flex items-center justify-center gap-2 rounded-lg font-medium leading-tight no-underline select-none cursor-pointer " +
+  "transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-busy:cursor-progress";
 
 const light: Record<ButtonVariant, string> = {
@@ -85,7 +86,7 @@ function Inner({ loading, leadingIcon, trailingIcon, arrow, children }: Pick<Com
     <>
       {loading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden /> : leadingIcon}
       {children}
-      {trailingIcon ?? (arrow ? <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /> : null)}
+      {trailingIcon ?? (arrow ? <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/btn:translate-x-0" aria-hidden /> : null)}
     </>
   );
 }
